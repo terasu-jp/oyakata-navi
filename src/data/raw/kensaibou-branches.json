@@ -1,43 +1,163 @@
 {
   "_source": "建設業労働災害防止協会 講習日程一覧（https://www.kensaibou.or.jp/seminar/index.html）より。取得日 2026-12-14",
-  "北海道": ["011-261-6187", "https://www.kensaibou-hokkaido.jp/seminar/"],
-  "青森県": ["017-773-6200", "https://www.ao-kensaibou.com/"],
-  "岩手県": ["019-623-4411", "https://www.iwaken.or.jp/rosai/"],
-  "宮城県": ["022-224-1797", "http://www.kensaibou-miyagi.jp/course/index.shtml"],
-  "秋田県": ["018-823-5499", "http://www.a-kenkyo.or.jp/jcosha/"],
-  "山形県": ["023-642-3033", "http://www.kensaibou-yamagata.jp"],
-  "福島県": ["024-522-2266", "http://kensaibou-fukushima.jp/"],
-  "茨城県": ["029-300-4638", "http://www.kensaibou-iba.com/"],
-  "群馬県": ["027-252-1669", "http://www.kensaibou-gunma.ne.jp/"],
-  "埼玉県": ["048-862-2542", "https://www.kensaibou-s.com/"],
-  "千葉県": ["043-225-8524", ""],
-  "東京都": ["03-3551-5372", "http://www.kensaibou-t.com/"],
-  "神奈川県": ["045-201-8456", "https://kensaiboukanagawa.com/seminar"],
-  "新潟県": ["025-285-7141", "https://www.kensaibou-niigata.jp"],
-  "富山県": ["076-478-4900", "https://www.kensaibou-toyama.org/"],
-  "石川県": ["076-244-7146", "http://www.kensaibou-ishikawa.jp/"],
-  "福井県": ["0776-24-1197", "http://www.kensaibou-291.jp/"],
-  "長野県": ["026-228-7200", "http://www.choken.or.jp/kensaibou"],
-  "静岡県": ["054-255-1080", "http://www.kensaibou-shizuoka.jp/"],
-  "愛知県": ["052-242-4441", "http://www.kensaibou-aichi.jp/"],
-  "三重県": ["059-227-5922", "http://saiboumie.web.fc2.com"],
-  "滋賀県": ["077-522-3232", "http://yumeken.or.jp/kensaibou"],
-  "京都府": ["075-231-6587", "http://kensaibo-kyoto.jp"],
-  "大阪府": ["06-6941-2961", "http://www.kensaibo-osaka.jp/"],
-  "兵庫県": ["078-997-2323", "http://www.kensaibou-hyogo.jp/"],
-  "奈良県": ["0742-22-3345", "http://www.nakenkyo.or.jp/kensaibo/"],
-  "島根県": ["0852-21-9004", "http://www.shimakenkyo.or.jp/kensai/"],
-  "岡山県": ["086-225-4132", "http://www.kensaibou-okayama.jp/qindex.htm"],
-  "広島県": ["082-228-8250", "http://www.jcosha-hiroshima.jp/"],
-  "山口県": ["083-924-3743", "https://y-kensaibou.jp/"],
-  "徳島県": ["088-622-3113", "http://www.tokuken.or.jp/rousai/rousai1.html"],
-  "香川県": ["087-821-5243", "https://kensaibou-kagawa.jp"],
-  "愛媛県": ["089-943-5330", "https://www.himekenkyo.or.jp/service/kensai"],
-  "高知県": ["088-822-0321", "http://kensaibo-kochi.com/"],
-  "福岡県": ["092-483-5101", "http://kensaiboufukuoka.org/"],
-  "長崎県": ["095-820-7755", "https://kensaibo.sakura.ne.jp"],
-  "熊本県": ["096-371-3700", "http://kensaibou-kumamoto.jp/"],
-  "大分県": ["097-538-0745", "http://www.kensaibo-oita.com/"],
-  "宮崎県": ["0985-20-8610", "http://www.kensaibou-miyazaki.jp/"],
-  "沖縄県": ["098-876-5273", "http://www.kensaibou-okinawa.com/"]
+  "北海道": [
+    "011-261-6187",
+    "https://www.kensaibou-hokkaido.jp/seminar/"
+  ],
+  "青森県": [
+    "017-773-6200",
+    "https://www.ao-kensaibou.com/"
+  ],
+  "岩手県": [
+    "019-623-4411",
+    "https://www.iwaken.or.jp/rosai/"
+  ],
+  "宮城県": [
+    "022-224-1797",
+    "http://www.kensaibou-miyagi.jp/course/index.shtml"
+  ],
+  "秋田県": [
+    "018-823-5499",
+    "http://www.a-kenkyo.or.jp/jcosha/"
+  ],
+  "山形県": [
+    "023-642-3033",
+    "http://www.kensaibou-yamagata.jp"
+  ],
+  "福島県": [
+    "024-522-2266",
+    "http://kensaibou-fukushima.jp/"
+  ],
+  "茨城県": [
+    "029-300-4638",
+    "http://www.kensaibou-iba.com/"
+  ],
+  "群馬県": [
+    "027-252-1669",
+    "http://www.kensaibou-gunma.ne.jp/"
+  ],
+  "埼玉県": [
+    "048-862-2542",
+    "https://www.kensaibou-s.com/"
+  ],
+  "千葉県": [
+    "043-225-8524",
+    ""
+  ],
+  "東京都": [
+    "03-3551-5372",
+    "http://www.kensaibou-t.com/"
+  ],
+  "神奈川県": [
+    "045-201-8456",
+    "https://kensaiboukanagawa.com/seminar"
+  ],
+  "新潟県": [
+    "025-285-7141",
+    "https://www.kensaibou-niigata.jp"
+  ],
+  "富山県": [
+    "076-478-4900",
+    "https://www.kensaibou-toyama.org/"
+  ],
+  "石川県": [
+    "076-244-7146",
+    "http://www.kensaibou-ishikawa.jp/"
+  ],
+  "福井県": [
+    "0776-24-1197",
+    "http://www.kensaibou-291.jp/"
+  ],
+  "長野県": [
+    "026-228-7200",
+    "http://www.choken.or.jp/kensaibou"
+  ],
+  "静岡県": [
+    "054-255-1080",
+    "http://www.kensaibou-shizuoka.jp/"
+  ],
+  "愛知県": [
+    "052-242-4441",
+    "http://www.kensaibou-aichi.jp/"
+  ],
+  "三重県": [
+    "059-227-5922",
+    "http://saiboumie.web.fc2.com"
+  ],
+  "滋賀県": [
+    "077-522-3232",
+    "http://yumeken.or.jp/kensaibou"
+  ],
+  "京都府": [
+    "075-231-6587",
+    "http://kensaibo-kyoto.jp"
+  ],
+  "大阪府": [
+    "06-6941-2961",
+    "http://www.kensaibo-osaka.jp/"
+  ],
+  "兵庫県": [
+    "078-997-2323",
+    "http://www.kensaibou-hyogo.jp/"
+  ],
+  "奈良県": [
+    "0742-22-3345",
+    "http://www.nakenkyo.or.jp/kensaibo/"
+  ],
+  "島根県": [
+    "0852-21-9004",
+    "http://www.shimakenkyo.or.jp/kensai/"
+  ],
+  "岡山県": [
+    "086-225-4132",
+    "http://www.kensaibou-okayama.jp/qindex.htm"
+  ],
+  "広島県": [
+    "082-228-8250",
+    "http://www.jcosha-hiroshima.jp/"
+  ],
+  "山口県": [
+    "083-924-3743",
+    "https://y-kensaibou.jp/"
+  ],
+  "徳島県": [
+    "088-622-3113",
+    "http://www.tokuken.or.jp/rousai/rousai1.html"
+  ],
+  "香川県": [
+    "087-821-5243",
+    "https://kensaibou-kagawa.jp"
+  ],
+  "愛媛県": [
+    "089-943-5330",
+    "https://www.himekenkyo.or.jp/service/kensai"
+  ],
+  "高知県": [
+    "088-822-0321",
+    "http://kensaibo-kochi.com/"
+  ],
+  "福岡県": [
+    "092-483-5101",
+    "http://kensaiboufukuoka.org/"
+  ],
+  "長崎県": [
+    "095-820-7755",
+    "https://kensaibo.sakura.ne.jp"
+  ],
+  "熊本県": [
+    "096-371-3700",
+    "http://kensaibou-kumamoto.jp/"
+  ],
+  "大分県": [
+    "097-538-0745",
+    "http://www.kensaibo-oita.com/"
+  ],
+  "宮崎県": [
+    "0985-20-8610",
+    "http://www.kensaibou-miyazaki.jp/"
+  ],
+  "沖縄県": [
+    "098-876-5273",
+    "http://www.kensaibou-okinawa.com/"
+  ]
 }
