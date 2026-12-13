@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { prefectures, regions } from '../../data/providers';
+import { upcoming } from '../../data/schedules';
+const rows = upcoming();
+const count = (slug: string) => rows.filter((r) => r.pref === slug).length;
+---
+<Base title="一人親方の特別教育・技能講習 受講先を都道府県から探す" description="全国47都道府県の建災防支部と登録教習機関、特別教育・技能講習の日程を都道府県別にまとめました。" crumbs={[{ name: '受講先を探す', href: '/area/' }]}>
+  <h1>受講先を都道府県から探す</h1>
+  {regions.map((r) => <>
+    <h2>{r}</h2>
+    <div class="grid">{prefectures.filter((p) => p.region === r).map((p) => <a class="card" href={`/area/${p.slug}/`}><strong>{p.name}</strong><div class="note">{count(p.slug) ? `日程${count(p.slug)}件` : '講習機関の一覧'}</div></a>)}</div>
+  </>)}
+</Base>

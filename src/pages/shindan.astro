@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { courses } from '../data/courses';
+import { trades } from '../data/trades';
+const data = Object.fromEntries(courses.map((c) => [c.slug, { name: c.name, type: c.type, hours: c.hours ?? '', online: c.online }]));
+const tasks = [
+  { id: 'harness', label: '高さ2m以上の場所で、フルハーネスを使って作業する', yes: ['full-harness'] },
+  { id: 'ashiba', label: '足場の組立て・解体・変更をする', yes: ['ashiba'] },
+  { id: 'ashiba5', label: '高さ5m以上の足場の組立て等で、班をまとめる立場になる', yes: ['ashiba-shunin'] },
+  { id: 'denki', label: '分電盤まわりや充電中の配線（600V以下）を扱う', yes: ['teiatsu'] },
+  { id: 'kousho', label: '高所作業車を運転する', choice: [['作業床10m未満', 'kousho-sagyousha'], ['作業床10m以上', 'kousho-ginou']] },
+  { id: 'kenki', label: 'ミニユンボ・バックホウなどを運転する', choice: [['機体重量3t未満', 'shogata-kenki'], ['3t以上', 'kenki-ginou']] },
+  { id: 'crane', label: 'ユニック車などの移動式クレーンを運転する', choice: [['つり上げ荷重1t未満', 'kogata-crane'], ['1t以上5t未満', 'crane-ginou']] },
+  { id: 'tama', label: 'クレーンで荷の玉掛けをする', choice: [['つり上げ荷重1t未満', 'tamakake'], ['1t以上', 'tamakake-ginou']] },
+  { id: 'grinder', label: 'グラインダー・サンダーの砥石を交換する', yes: ['kensaku'] },
+  { id: 'arc', label: 'アーク溶接・溶断をする', yes: ['arc'] },
+  { id: 'sekimen', label: '古い建物（石綿を含む建材があるかもしれない）の解体・改修をする', yes: ['sekimen'] },
+  { id: 'rope', label: 'ロープで体を支えて高所作業をする（ブランコ作業）', yes: ['rope'] },
+];
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'WebApplication', name: '一人親方の特別教育 診断', applicationCategory: 'UtilityApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'JPY' },
+}];
+---
+<Base title="一人親方に必要な特別教育の診断" description="業種と作業を選ぶだけで、2027年4月の義務化で一人親方に必要になる特別教育・技能講習が分かる無料診断です。" crumbs={[{ name: '必要な教育の診断', href: '/shindan/' }]} jsonld={ld}>
+  <h1>一人親方に必要な特別教育の診断</h1>
+  <p>3つの質問に答えると、あなたが受けるべき特別教育・技能講習の一覧が出ます。入力した内容はどこにも送信されません。</p>
+
+  <form id="f" class="card">
+    <h3>質問1　あなたの業種は？</h3>
+    <select name="trade" style="font-size:16px;padding:8px;width:100%;max-width:320px">
+      <option value="">選んでください</option>
+      {trades.map((t) => <option value={t.slug}>{t.name}</option>)}
+      <option value="other">その他</option>
+    </select>
+
+    <h3>質問2　元請や他社の社員（労働者）と同じ現場で作業しますか？</h3>
+    <label><input type="radio" name="same" value="yes" checked /> はい（ほとんどの現場がこれに当たります）</label><br />
+    <label><input type="radio" name="same" value="no" /> いいえ（自分ひとり・一人親方同士だけの現場）</label>
+
+    <h3>質問3　する作業をすべて選んでください</h3>
+    {tasks.map((t) => (
+      <div style="margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fafbfc">
+        <label><input type="checkbox" name="task" value={t.id} /> {t.label}</label>
+        {t.choice && (
+          <div style="margin:4px 0 0 24px" class="note">
+            {t.choice.map(([lab, slug], i) => <label style="margin-right:12px"><input type="radio" name={`c_${t.id}`} value={slug} checked={i === 0} /> {lab}</label>)}
+          </div>
+        )}
+      </div>
+    ))}
+    <p style="margin-top:16px"><label><input type="checkbox" name="past" /> 会社員時代に特別教育を受けた／関連する技能講習・免許を持っている</label></p>
+    <p><button class="btn" type="submit">結果を見る</button></p>
+  </form>
+
+  <div id="result"></div>
+
+  <script define:vars={{ data, tasks }}>
+    const f = document.getElementById('f');
+    const out = document.getElementById('result');
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(f);
+      const picked = fd.getAll('task');
+      const slugs = [];
+      for (const t of tasks) {
+        if (!picked.includes(t.id)) continue;
+        if (t.yes) slugs.push(...t.yes);
+        if (t.choice) slugs.push(fd.get('c_' + t.id));
+      }
+      const uniq = [...new Set(slugs)];
+      const same = fd.get('same') === 'yes';
+      const trade = fd.get('trade');
+      let h = '<div class="card" style="border-top:6px solid var(--brand)"><h2 style="margin-top:0">診断結果</h2>';
+      if (!uniq.length) {
+        h += '<p>選んだ作業には、特別教育・技能講習が必要なものはありませんでした。作業内容が変わったら、もう一度診断してください。</p>';
+      } else {
+        const sp = uniq.filter((s) => data[s].type === '特別教育');
+        const sk = uniq.filter((s) => data[s].type === '技能講習');
+        if (sp.length) {
+          h += same
+            ? '<p><strong>2027年4月1日までに受講が必要な特別教育</strong></p>'
+            : '<p><strong>特別教育（労働者と同じ場所でなければ法律上の義務はありませんが、受講が強く勧められ、元請から求められることが多いです）</strong></p>';
+          h += '<ul>' + sp.map((s) => `<li><a href="/kyouiku/${s}/">${data[s].name}</a><br><span class="note">${data[s].hours}</span></li>`).join('') + '</ul>';
+        }
+        if (sk.length) {
+          h += '<p><strong>技能講習（一人親方本人にも以前から必要です）</strong></p>';
+          h += '<ul>' + sk.map((s) => `<li><a href="/kyouiku/${s}/">${data[s].name}</a></li>`).join('') + '</ul>';
+        }
+        if (fd.get('past')) h += '<p class="warn">会社員時代の特別教育の修了や、関連する技能講習・免許がある場合は、科目の全部または一部を省略できます。修了証を手元で確認してください。</p>';
+        h += '<p><a class="btn" href="/nittei/?c=' + uniq[0] + '">講習の日程を探す</a>　<a href="/area/">都道府県から探す</a></p>';
+      }
+      if (trade && trade !== 'other') h += `<p><a href="/gyoushu/${trade}/">業種別の解説を読む</a></p>`;
+      h += '<p class="note">この診断は法令・行政資料にもとづく目安です。最終的には元請の安全担当者か所轄の労働基準監督署に確認してください。</p></div>';
+      out.innerHTML = h;
+      out.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</Base>

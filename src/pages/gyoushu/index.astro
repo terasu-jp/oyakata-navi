@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import { trades } from '../../data/trades';
+---
+<Base title="業種別 一人親方に必要な特別教育" description="大工・鳶・電気・設備・内装・塗装・屋根・解体・外構の一人親方ごとに、2027年4月から必要になる特別教育をまとめました。" crumbs={[{ name: '業種別', href: '/gyoushu/' }]}>
+  <h1>業種別 一人親方に必要な特別教育</h1>
+  <div class="grid">{trades.map((t) => <a class="card" href={`/gyoushu/${t.slug}/`}><strong>{t.name}</strong><div class="note">{t.lead}</div></a>)}</div>
+</Base>

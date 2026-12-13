@@ -1,0 +1,67 @@
+name: 毎日の日程更新と公開
+
+on:
+  schedule:
+    - cron: "43 20 * * *"   # 毎日 05:43（日本時間）
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+
+      - name: 建災防の講習日程を取得
+        id: fetch
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: node scripts/fetch-kensaibou.mjs
+
+      - name: データの変更を保存
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/raw
+          if ! git diff --cached --quiet; then
+            git commit -m "講習日程の自動更新 $(TZ=Asia/Tokyo date +%F)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: サイトを生成（終了した日程はここで外れる）
+        run: npx astro build
+        env:
+          SITE_URL: https://oyakata.terasu.jpn.jp
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - uses: actions/deploy-pages@v4
+        id: deploy
+
+      - name: 日程の取得に失敗したら Issue で知らせる
+        if: steps.fetch.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "講習日程の取得に失敗しました $(TZ=Asia/Tokyo date +%F)" \
+            --body "建災防の講習日程を取得できませんでした。サイトは前回のデータのまま公開を続けています。Actions のログを確認してください: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

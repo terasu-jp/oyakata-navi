@@ -1,0 +1,29 @@
+---
+import type { Schedule } from '../data/schedules';
+import { dateLabel, sortKey } from '../data/schedules';
+import { bySlug } from '../data/courses';
+interface Props { rows: Schedule[]; showCourse?: boolean; showPref?: boolean; filterable?: boolean }
+const { rows, showCourse = true, showPref = true, filterable = false } = Astro.props;
+---
+<div class="scroll">
+<table class="sched" data-filterable={filterable ? '1' : undefined}>
+  <thead><tr><th>日程</th>{showCourse && <th>講習</th>}{showPref && <th>地域</th>}<th>実施・問い合わせ</th></tr></thead>
+  <tbody>
+    {rows.map((s) => (
+      <tr data-end={s.end ?? s.start ?? `${s.month}-31`} data-course={s.course} data-pref={s.pref} data-month={(s.start ?? s.month ?? '').slice(0, 7)}>
+        <td style="white-space:nowrap">{dateLabel(s)}</td>
+        {showCourse && <td><a href={`/kyouiku/${s.course}/`}>{bySlug[s.course]?.short ?? s.course}</a></td>}
+        {showPref && <td><a href={`/area/${s.pref}/`}>{s.prefName}</a></td>}
+        <td>
+          {s.branchUrl ? <a href={s.branchUrl} rel="nofollow noopener" target="_blank">{s.provider}</a> : s.provider}
+          {s.tel && <> <a href={`tel:${s.tel}`}>{s.tel}</a></>}
+          {s.note && <div class="note">{s.note}</div>}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+</div>
+<script is:inline>
+  (function(){var t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);document.querySelectorAll('table.sched tr[data-end]').forEach(function(r){if(r.getAttribute('data-end')<t)r.remove();});})();
+</script>

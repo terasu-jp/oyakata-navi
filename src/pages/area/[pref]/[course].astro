@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ScheduleTable from '../../../components/ScheduleTable.astro';
+import { prefBySlug, providersByPref } from '../../../data/providers';
+import { bySlug } from '../../../data/courses';
+import { upcoming, SCHEDULE_FETCHED } from '../../../data/schedules';
+import { comboPaths } from '../../../data/combos';
+export function getStaticPaths() { return comboPaths(); }
+const p = prefBySlug[Astro.params.pref!];
+const c = bySlug[Astro.params.course!];
+const sched = upcoming().filter((s) => s.pref === p.slug && s.course === c.slug);
+const kensai = providersByPref(p.slug).find((x) => x.source === 'kensaibou');
+---
+<Base title={`${p.name}の${c.short} 日程${sched.length}件【一人親方向け】`} description={`${p.name}で受けられる${c.name}の日程${sched.length}件。${c.hours ? '標準時間は' + c.hours + '。' : ''}一人親方の受講義務と申込先をまとめました。`} crumbs={[{ name: '受講先を探す', href: '/area/' }, { name: p.name, href: `/area/${p.slug}/` }, { name: c.short, href: `/area/${p.slug}/${c.slug}/` }]}>
+  <h1>{p.name}の{c.short} 日程</h1>
+  <p>{p.name}で公開されている{c.name}の日程です。{c.who}に必要です。</p>
+  <ScheduleTable rows={sched} showCourse={false} showPref={false} />
+  <p class="note">出典: 建災防「講習日程一覧」（{SCHEDULE_FETCHED}取得）。空き状況・受講料は{kensai?.tel ? `支部（${kensai.tel}）` : '各支部'}に確認してください。</p>
+  <p><a href={`/kyouiku/${c.slug}/`}>{c.short}の内容・省略できる場合</a>　<a href={`/area/${p.slug}/`}>{p.name}のほかの講習</a></p>
+</Base>

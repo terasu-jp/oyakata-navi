@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { specialCourses, skillCourses } from '../../data/courses';
+---
+<Base title="一人親方が受ける特別教育・技能講習の一覧" description="2027年4月から一人親方に義務化される特別教育と、以前から必要な技能講習を一覧にしました。時間・対象作業・上位資格との境目が分かります。" crumbs={[{ name: '講習一覧', href: '/kyouiku/' }]}>
+  <h1>一人親方が受ける特別教育・技能講習の一覧</h1>
+  <h2>特別教育（2027年4月から一人親方にも義務化）</h2>
+  <table>
+    <tr><th>講習</th><th>標準時間</th><th>対象の作業</th></tr>
+    {specialCourses.map((c) => <tr><td><a href={`/kyouiku/${c.slug}/`}>{c.short}</a></td><td>{c.hours}</td><td>{c.who}</td></tr>)}
+  </table>
+  <h2>技能講習（一人親方本人にも以前から必要）</h2>
+  <p>技能講習が必要な業務（就業制限業務）は、資格のない人は行ってはならないと法律で決まっています。一人親方も以前から対象です。</p>
+  <table>
+    <tr><th>講習</th><th>対象の作業</th></tr>
+    {skillCourses.map((c) => <tr><td><a href={`/kyouiku/${c.slug}/`}>{c.short}</a></td><td>{c.who}</td></tr>)}
+  </table>
+  <p class="note">標準時間は規程上の目安です。経験・資格により科目が省略される場合があります。</p>
+</Base>

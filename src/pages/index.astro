@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE_NAME, SITE_DESC, ENFORCE_DATE, SOURCES } from '../site';
+import { specialCourses } from '../data/courses';
+import { trades } from '../data/trades';
+import { prefectures, regions } from '../data/providers';
+import { upcoming, SCHEDULE_FETCHED } from '../data/schedules';
+const n = upcoming().length;
+const days = Math.ceil((new Date(ENFORCE_DATE + 'T00:00:00+09:00').getTime() - Date.now()) / 86400000);
+const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, description: SITE_DESC, url: Astro.site?.href }];
+---
+<Base title={SITE_NAME} jsonld={ld}>
+  <section class="card" style="border-top:6px solid var(--brand)">
+    <p style="margin:0;font-weight:700;color:var(--brand-d)">2027年4月1日から、一人親方にも特別教育が義務化</p>
+    <h1>あなたに必要な特別教育が、3つの質問で分かります</h1>
+    <p>元請の社員と同じ現場で、フルハーネス・足場・低圧電気・ミニユンボなどの作業をする一人親方は、作業の前に特別教育を受けておく必要があります。何を受ければいいか、どこで受けられるかをまとめて調べられます。</p>
+    <p><a class="btn" href="/shindan/">無料で診断する（1分）</a>　<a href="/nittei/">全国の講習日程を探す（{n}件）</a></p>
+    <p class="note" id="countdown" data-days={days}>{days > 0 ? `施行まであと${days}日` : '施行済み'}</p>
+  </section>
+
+  <h2>2027年に何が変わる？</h2>
+  <table>
+    <tr><th>2027年1月1日</th><td>一人親方など個人事業者のケガ（業務上災害）を国に報告する制度が始まる</td></tr>
+    <tr><th>2027年4月1日</th><td>労働者と同じ場所で危険・有害な作業をする一人親方に、<strong>特別教育の受講</strong>、安全装置のない機械の使用禁止、特定の機械の定期自主検査が義務化</td></tr>
+  </table>
+  <p class="note">出典: <a href={SOURCES.points.url}>{SOURCES.points.name}</a>、<a href={SOURCES.tsutatsu.url}>基発0526第1号</a>。<a href="/seido/">制度の詳しい解説</a></p>
+
+  <h2>よく必要になる特別教育</h2>
+  <div class="grid">
+    {specialCourses.slice(0, 8).map((c) => (
+      <a class="card" href={`/kyouiku/${c.slug}/`}>
+        <span class="badge">特別教育</span><strong>{c.short}</strong>
+        <div class="note">{c.hours}</div>
+      </a>
+    ))}
+  </div>
+  <p><a href="/kyouiku/">すべての講習を見る</a></p>
+
+  <h2>業種から探す</h2>
+  <div class="grid">
+    {trades.map((t) => <a class="card" href={`/gyoushu/${t.slug}/`}><strong>{t.name}の一人親方</strong></a>)}
+  </div>
+
+  <h2>都道府県から受講先を探す</h2>
+  {regions.map((r) => <p><strong>{r}</strong>　{prefectures.filter((p) => p.region === r).map((p) => <a href={`/area/${p.slug}/`} style="margin-right:10px;white-space:nowrap">{p.name}</a>)}</p>)}
+  <p class="note">講習日程は建災防の各支部が公開しているものを{SCHEDULE_FETCHED}に集めたものです。毎日更新します。</p>
+</Base>

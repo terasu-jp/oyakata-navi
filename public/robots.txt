@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oyakata.terasu.jpn.jp/sitemap-index.xml

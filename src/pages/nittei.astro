@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import ScheduleTable from '../components/ScheduleTable.astro';
+import { upcoming, SCHEDULE_FETCHED } from '../data/schedules';
+import { courses, bySlug } from '../data/courses';
+import { prefectures, regions } from '../data/providers';
+const rows = upcoming();
+const usedCourses = courses.filter((c) => rows.some((r) => r.course === c.slug));
+const months = [...new Set(rows.map((r) => (r.start ?? r.month ?? '').slice(0, 7)))].sort();
+---
+<Base title="特別教育・技能講習の日程を全国から探す【一人親方向け】" description={`フルハーネス・足場・玉掛けなど、建設業の特別教育・技能講習の日程を全国47都道府県から横断で探せます。掲載${rows.length}件（${SCHEDULE_FETCHED}時点）。`} crumbs={[{ name: '講習日程を探す', href: '/nittei/' }]}>
+  <h1>特別教育・技能講習の日程を全国から探す</h1>
+  <p>建設業労働災害防止協会（建災防）の各都道府県支部が公開している日程を、講習・地域・月で絞り込めます。空き状況や受講料は、支部に電話で確認してください。</p>
+  <form id="flt" class="card" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+    <label>講習<br><select id="fc" style="font-size:16px;padding:6px;max-width:100%"><option value="">すべて</option>{usedCourses.map((c) => <option value={c.slug}>{c.short}</option>)}</select></label>
+    <label>地域<br><select id="fp" style="font-size:16px;padding:6px"><option value="">全国</option>{regions.map((r) => <optgroup label={r}>{prefectures.filter((p) => p.region === r).map((p) => <option value={p.slug}>{p.name}</option>)}</optgroup>)}</select></label>
+    <label>月<br><select id="fm" style="font-size:16px;padding:6px"><option value="">すべて</option>{months.map((m) => <option value={m}>{m.slice(0, 4)}年{+m.slice(5)}月</option>)}</select></label>
+    <span id="cnt" class="note"></span>
+  </form>
+  <ScheduleTable rows={rows} filterable />
+  <p class="note">出典: 建設業労働災害防止協会「講習日程一覧」（{SCHEDULE_FETCHED}取得）。表示している日程は主に学科の日程で、実技の日程は含まない場合があります。終了した日程は自動で非表示になります。</p>
+  <script is:inline>
+  (function(){
+    var c=document.getElementById('fc'),p=document.getElementById('fp'),m=document.getElementById('fm'),n=document.getElementById('cnt');
+    var q=new URLSearchParams(location.search); if(q.get('c'))c.value=q.get('c'); if(q.get('p'))p.value=q.get('p'); if(q.get('m'))m.value=q.get('m');
+    function run(){var k=0;document.querySelectorAll('table.sched tbody tr').forEach(function(r){var ok=(!c.value||r.dataset.course===c.value)&&(!p.value||r.dataset.pref===p.value)&&(!m.value||r.dataset.month===m.value);r.style.display=ok?'':'none';if(ok)k++;});n.textContent=k+'件';}
+    [c,p,m].forEach(function(e){e.addEventListener('change',run)}); run();
+  })();
+  </script>
+</Base>

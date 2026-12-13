@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ScheduleTable from '../../../components/ScheduleTable.astro';
+import { prefectures, prefBySlug, providersByPref, SOURCES_PROVIDERS } from '../../../data/providers';
+import { specialCourses, bySlug } from '../../../data/courses';
+import { upcoming, SCHEDULE_FETCHED } from '../../../data/schedules';
+import { comboPaths } from '../../../data/combos';
+export function getStaticPaths() { return prefectures.map((p) => ({ params: { pref: p.slug } })); }
+const p = prefBySlug[Astro.params.pref!];
+const list = providersByPref(p.slug);
+const kinds = [...new Set(list.map((x) => x.kind))];
+const sched = upcoming().filter((s) => s.pref === p.slug);
+const combos = comboPaths().filter((c) => c.params.pref === p.slug).map((c) => bySlug[c.params.course]);
+const used = [...new Set(list.map((x) => x.source))];
+---
+<Base title={`${p.name}の特別教育・技能講習 日程と受講先【一人親方向け】`} description={`${p.name}で一人親方が特別教育・技能講習を受けられる講習機関${list.length}件${sched.length ? `と、近日の日程${sched.length}件` : ''}を掲載。2027年4月の義務化に向けて受講先を探せます。`} crumbs={[{ name: '受講先を探す', href: '/area/' }, { name: p.name, href: `/area/${p.slug}/` }]}>
+  <h1>{p.name}の特別教育・技能講習</h1>
+  <p>{p.name}で講習を受けられる機関と、公開されている日程をまとめました。空き状況・受講料は各機関に確認してください。</p>
+  {combos.length > 0 && <p>講習別: {combos.map((c) => <a href={`/area/${p.slug}/${c.slug}/`} style="margin-right:12px">{p.name}の{c.short}</a>)}</p>}
+  <h2>近日の日程</h2>
+  {sched.length ? <ScheduleTable rows={sched} showPref={false} /> : <p class="card">いま公開されている日程はありません。下の講習機関に直接問い合わせてください。</p>}
+  {sched.length > 0 && <p class="note">出典: 建災防「講習日程一覧」（{SCHEDULE_FETCHED}取得）</p>}
+  {kinds.map((k) => <>
+    <h2>{k}</h2>
+    <div class="scroll"><table><thead><tr><th>機関名</th><th>所在地・連絡先</th></tr></thead><tbody>
+      {list.filter((x) => x.kind === k).map((x) => <tr><td>{x.url ? <a href={x.url} rel="nofollow noopener" target="_blank">{x.name}</a> : x.name}</td><td>{x.city}{x.tel && <a href={`tel:${x.tel}`}>{x.tel}</a>}</td></tr>)}
+    </tbody></table></div>
+  </>)}
+  <p class="note">出典: {used.map((u) => <><a href={SOURCES_PROVIDERS[u].url} rel="nofollow">{SOURCES_PROVIDERS[u].name}</a>　</>)}。登録教習機関は建設業に関係の深い機関を抜粋しています。</p>
+  <h2>講習の内容を確認する</h2>
+  <div class="grid">{specialCourses.map((c) => <a class="card" href={`/kyouiku/${c.slug}/`}>{c.short}</a>)}</div>
+</Base>

@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import { courses, bySlug } from '../../data/courses';
+import { tradeBySlug } from '../../data/trades';
+import { upcoming, SCHEDULE_FETCHED } from '../../data/schedules';
+import ScheduleTable from '../../components/ScheduleTable.astro';
+import { SOURCES } from '../../site';
+export function getStaticPaths() { return courses.map((c) => ({ params: { slug: c.slug } })); }
+const c = bySlug[Astro.params.slug!];
+const upgrade = c.upgradeSlug ? bySlug[c.upgradeSlug] : null;
+const lower = courses.find((x) => x.upgradeSlug === c.slug);
+const sched = upcoming().filter((s) => s.course === c.slug);
+const isSp = c.type === '特別教育';
+const title = isSp ? `一人親方の${c.short}｜2027年義務化・対象・時間・受講先` : `${c.short}｜一人親方に必要な場合と受講先`;
+const desc = `${c.name}は、${c.who}に必要です。${c.hours ? '標準時間は' + c.hours + '。' : ''}一人親方の受講義務、省略できる場合、全国の日程と受講先をまとめました。`;
+const faq = [
+  ...(isSp ? [{ q: `一人親方も${c.short}を受ける必要がありますか？`, a: `2027年4月1日から、労働者と同じ場所で対象の作業をする一人親方は、作業の前に受講しておく必要があります（${c.basis}、基発0526第1号）。` }] : [{ q: `一人親方も${c.short}が必要ですか？`, a: `はい。就業制限業務は資格のない人が行ってはならないため、一人親方本人にも以前から必要です（${c.basis}）。` }]),
+  ...c.faq,
+];
+const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title={title} description={desc} crumbs={[{ name: '講習一覧', href: '/kyouiku/' }, { name: c.short, href: `/kyouiku/${c.slug}/` }]} jsonld={ld}>
+  <h1><span class={isSp ? 'badge' : 'badge skill'}>{c.type}</span>{c.name}</h1>
+  <p><strong>{c.who}</strong>に必要な{c.type}です。{isSp ? '2027年4月1日から、労働者と同じ現場で作業する一人親方にも受講が義務付けられます。' : '一人親方本人にも以前から必要です。'}</p>
+  <table>
+    <tr><th>根拠</th><td>{c.basis}</td></tr>
+    {c.hours && <tr><th>標準時間</th><td>{c.hours}</td></tr>}
+    <tr><th>オンライン</th><td>{c.online}</td></tr>
+    <tr><th>現場での例</th><td>{c.examples.join('、')}</td></tr>
+    {c.boundary && <tr><th>上位資格との境目</th><td>{c.boundary}</td></tr>}
+  </table>
+  {(upgrade || lower) && <p>関連: {upgrade && <a href={`/kyouiku/${upgrade.slug}/`}>{upgrade.short}</a>}{lower && <a href={`/kyouiku/${lower.slug}/`}>{lower.short}</a>}</p>}
+
+  {isSp && <>
+    <h2>一人親方が受けなくてよい（省略できる）場合</h2>
+    <ul>
+      <li>この業務の免許を持っている、または関連する技能講習を修了している</li>
+      <li>会社員（労働者）時代に、この特別教育を受けている</li>
+    </ul>
+    <p class="note">いずれも科目の全部または一部を省略できる扱いです（労働安全衛生規則 第37条第2項、基発0526第1号）。修了証は手元に保管しておきましょう。</p>
+  </>}
+
+  <h2>全国の受講日程</h2>
+  {sched.length ? <>
+    <ScheduleTable rows={sched.slice(0, 30)} showCourse={false} />
+    <p><a href={`/nittei/?c=${c.slug}`}>{c.short}の日程をすべて見る（{sched.length}件）</a></p>
+    <p class="note">出典: 建災防「講習日程一覧」（{SCHEDULE_FETCHED}取得）</p>
+  </> : <p class="card">いま公開されている建災防の日程はありません。<a href="/area/">都道府県のページ</a>から講習機関に直接問い合わせてください。</p>}
+  <p><a class="btn" href="/area/">都道府県から受講先を探す</a></p>
+
+  {c.trades.length > 0 && <>
+    <h2>この講習が関係する業種</h2>
+    <p>{c.trades.map((t) => <a href={`/gyoushu/${t}/`} style="margin-right:12px">{tradeBySlug[t].name}</a>)}</p>
+  </>}
+
+  <h2>よくある質問</h2>
+  {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+
+  <p><a class="btn" href="/shindan/">自分に必要な講習を診断する</a></p>
+  <p class="note">出典: <a href={SOURCES.anzenKisoku.url}>{SOURCES.anzenKisoku.name}</a>、<a href={SOURCES.tsutatsu.url}>{SOURCES.tsutatsu.name}</a></p>
+</Base>
