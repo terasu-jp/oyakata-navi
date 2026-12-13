@@ -1,7 +1,7 @@
 # 一人親方の安全教育ナビ
 
 建設業の一人親方向けに、2027年4月の特別教育義務化で必要な講習を診断し、全国の講習日程と受講先を探せる静的サイト（Astro）。
-公開先: https://oyakata.terasu.jpn.jp （GitHub Pages）
+公開先: https://oyakata.terasu.jpn.com （GitHub Pages）
 
 ## しくみ
 
@@ -37,6 +37,6 @@ npm run build
 ## 初回の公開手順
 
 1. リポジトリの Settings → Pages → Source を「GitHub Actions」にする
-2. Settings → Pages → Custom domain に oyakata.terasu.jpn.jp を入れる
+2. Settings → Pages → Custom domain に oyakata.terasu.jpn.com を入れる
 3. DNS に CNAME レコード `oyakata` → `<GitHubのユーザー名または組織名>.github.io` を追加
 4. Actions の「毎日の日程更新と公開」を手動実行（Run workflow）

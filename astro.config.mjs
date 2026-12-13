@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 
 // 本番ドメインが決まったら SITE_URL を設定してビルドする
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://oyakata.terasu.jpn.jp',
+  site: process.env.SITE_URL || 'https://oyakata.terasu.jpn.com',
   trailingSlash: 'always',
   integrations: [sitemap()],
 });

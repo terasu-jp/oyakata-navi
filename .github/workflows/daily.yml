@@ -51,7 +51,7 @@ jobs:
       - name: サイトを生成（終了した日程はここで外れる）
         run: npx astro build
         env:
-          SITE_URL: https://oyakata.terasu.jpn.jp
+          SITE_URL: https://oyakata.terasu.jpn.com
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
