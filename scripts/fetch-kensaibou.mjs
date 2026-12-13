@@ -22,8 +22,10 @@ const MAP = [
 ];
 const UA = { 'User-Agent': 'oyakata-navi schedule fetcher (once a day)' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const get = async (path) => {
+// 日程が1件もない講習は 404 を返すので「0件」として扱う
+const get = async (path, { emptyOn404 = false } = {}) => {
   const r = await fetch(BASE + path, { headers: UA });
+  if (emptyOn404 && r.status === 404) return [];
   if (!r.ok) throw new Error(`${r.status} ${path}`);
   return r.json();
 };
@@ -44,7 +46,7 @@ const branchesPath = new URL('../src/data/raw/kensaibou-branches.json', import.m
 const branches = JSON.parse(readFileSync(branchesPath, 'utf8'));
 for (const t of targets) {
   for (let page = 1; page <= 20; page++) {
-    const r = await get(`Schedule/ByWorkshop/${t.id}/month/${month}/size/50/page/${page}`);
+    const r = await get(`Schedule/ByWorkshop/${t.id}/month/${month}/size/50/page/${page}`, { emptyOn404: true });
     if (!Array.isArray(r) || !r.length) break;
     for (const x of r) {
       const s = x.schedule; const b = (x.branch || [])[0];
