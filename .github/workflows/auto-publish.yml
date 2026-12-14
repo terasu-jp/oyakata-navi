@@ -1,0 +1,50 @@
+name: 記事PRの自動公開
+
+# 毎朝の Claude が作る PR のうち「auto-publish」ラベル付きのものを、
+# 品質チェックに合格したら main にマージして公開する（村山さんの決定: 自動公開）。
+# 法令の新解釈を含む PR はラベルを付けないので、ここではマージされない。
+on:
+  pull_request:
+    types: [opened, labeled, synchronize, reopened]
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: auto-publish-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: >-
+      contains(github.event.pull_request.labels.*.name, 'auto-publish') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'claude/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx astro build
+        env:
+          SITE_URL: https://oyakata.terasu.jpn.com
+      - name: 品質チェック（NG ならマージしない）
+        run: npm run check
+      - name: main にマージ
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/merge \
+            -f merge_method=squash -f sha=${{ github.event.pull_request.head.sha }}
+      - name: 公開ワークフローを起動（GITHUB_TOKEN のマージでは push トリガーが動かないため）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml --ref main -R ${{ github.repository }}

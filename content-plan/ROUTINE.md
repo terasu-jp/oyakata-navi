@@ -26,7 +26,7 @@
 8. backlog の status を更新（done / review）。`content-plan/log.md` の先頭に追記:
    `- YYYY-MM-DD 新規: <slug>（<keyword>） 改善: <対象> 施策: <実行したこと> 振り返り: <気づき>`
 9. コミットしてプッシュし、PR を作る。
-   - 通常の記事・改善 → PR を作ってそのまま squash merge する（村山さんの決定: 自動公開）。main への push でサイトが自動公開され、IndexNow で検索エンジンに通知される。
+   - 通常の記事・改善 → PR に `auto-publish` ラベルを付ける（村山さんの決定: 自動公開）。GitHub Actions（auto-publish.yml）が品質チェック合格後に main へマージし、公開と IndexNow 通知まで行う。自分でマージはしない。
    - **法令の新しい解釈・法改正・通達の変更を含む記事**、または既存の制度説明を書き換える変更 → `status: review` にして PR を開いたままにし、村山さんに確認を依頼する。マージしない。
 10. 月曜だけ追加で:
    - 先週の数字と振り返りをまとめ、backlog を並べ替え・追加（目安 +5本）。
