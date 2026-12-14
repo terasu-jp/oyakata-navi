@@ -1,0 +1,11 @@
+---
+import type { Article } from '../data/articles';
+interface Props { items: Article[]; heading?: string }
+const { items, heading = '関連する解説記事' } = Astro.props;
+---
+{items.length > 0 && <>
+  <h2>{heading}</h2>
+  <ul class="kiji-list">
+    {items.map((a) => <li><a href={`/kiji/${a.id}/`}>{a.data.title}</a></li>)}
+  </ul>
+</>}

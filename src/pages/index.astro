@@ -5,6 +5,8 @@ import { specialCourses } from '../data/courses';
 import { trades } from '../data/trades';
 import { prefectures, regions } from '../data/providers';
 import { upcoming, SCHEDULE_FETCHED } from '../data/schedules';
+import { allArticles } from '../data/articles';
+const latest = (await allArticles()).slice(0, 5);
 const n = upcoming().length;
 const days = Math.ceil((new Date(ENFORCE_DATE + 'T00:00:00+09:00').getTime() - Date.now()) / 86400000);
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, description: SITE_DESC, url: Astro.site?.href }];
@@ -24,6 +26,12 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_N
     <tr><th>2027年4月1日</th><td>労働者と同じ場所で危険・有害な作業をする一人親方に、<strong>特別教育の受講</strong>、安全装置のない機械の使用禁止、特定の機械の定期自主検査が義務化</td></tr>
   </table>
   <p class="note">出典: <a href={SOURCES.points.url}>{SOURCES.points.name}</a>、<a href={SOURCES.tsutatsu.url}>基発0526第1号</a>。<a href="/seido/">制度の詳しい解説</a></p>
+
+  {latest.length > 0 && <>
+    <h2>新着の解説記事</h2>
+    <ul class="kiji-list">{latest.map((a) => <li><a href={`/kiji/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+    <p><a href="/kiji/">解説記事の一覧</a></p>
+  </>}
 
   <h2>よく必要になる特別教育</h2>
   <div class="grid">

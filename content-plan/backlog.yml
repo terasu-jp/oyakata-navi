@@ -1,0 +1,274 @@
+# 記事の優先リスト。毎朝のルーティンが status: todo のうち priority が小さい順（同じなら due が近い順）に1本書く。
+# status: todo / done / review（法令の新解釈を含むため村山さんの確認待ち）/ skip
+# 同じ keyword の記事は作らない（scripts/check-content.mjs でも検査）。週1回（月曜）に Search Console の数字を見て追加・並べ替える。
+- slug: saigai-houkoku-2027
+  keyword: 一人親方 災害報告 2027
+  cluster: seido
+  priority: 1
+  due: 2026-12-20
+  status: done
+- slug: tokubetsu-kyouiku-itsukara
+  keyword: 一人親方 特別教育 義務化 いつから
+  cluster: seido
+  priority: 1
+  due: 2026-12-22
+  status: todo
+- slug: onaji-basho-towa
+  keyword: 労働者と同一の場所 一人親方 範囲
+  cluster: seido
+  priority: 1
+  due: 2026-12-24
+  status: todo
+- slug: tokubetsu-kyouiku-bassoku
+  keyword: 一人親方 特別教育 罰則 受けないと
+  cluster: seido
+  priority: 1
+  due: 2026-12-26
+  status: todo
+- slug: kaishain-jidai-shuuryoushou
+  keyword: 特別教育 会社員時代 修了証 一人親方 省略
+  cluster: seido
+  priority: 1
+  due: 2026-12-28
+  status: todo
+- slug: full-harness-hiyou
+  keyword: フルハーネス特別教育 費用
+  cluster: kyouiku
+  courses: [full-harness]
+  priority: 2
+  due: 2027-01-05
+  status: todo
+- slug: full-harness-online
+  keyword: フルハーネス特別教育 オンライン
+  cluster: kyouiku
+  courses: [full-harness]
+  priority: 2
+  due: 2027-01-07
+  status: todo
+- slug: full-harness-yuukou-kigen
+  keyword: フルハーネス特別教育 有効期限 再受講
+  cluster: kyouiku
+  courses: [full-harness]
+  priority: 2
+  due: 2027-01-09
+  status: todo
+- slug: ashiba-tokubetsu-hiyou-jikan
+  keyword: 足場特別教育 費用 時間
+  cluster: kyouiku
+  courses: [ashiba]
+  priority: 2
+  due: 2027-01-11
+  status: todo
+- slug: ashiba-tokubetsu-online
+  keyword: 足場特別教育 オンライン
+  cluster: kyouiku
+  courses: [ashiba]
+  priority: 2
+  due: 2027-01-13
+  status: todo
+- slug: teiatsu-denki-hiyou
+  keyword: 低圧電気特別教育 費用 何日
+  cluster: kyouiku
+  courses: [teiatsu]
+  priority: 2
+  due: 2027-01-15
+  status: todo
+- slug: teiatsu-denki-koujishi
+  keyword: 低圧電気特別教育 電気工事士 免除
+  cluster: kyouiku
+  courses: [teiatsu]
+  priority: 2
+  due: 2027-01-17
+  status: todo
+- slug: sekimen-tokubetsu-hiyou
+  keyword: 石綿特別教育 費用 オンライン
+  cluster: kyouiku
+  courses: [sekimen]
+  priority: 2
+  due: 2027-01-19
+  status: todo
+- slug: shogata-kenki-3t
+  keyword: 小型車両系建設機械 特別教育 3t未満 費用
+  cluster: kyouiku
+  courses: [shogata-kenki]
+  priority: 2
+  due: 2027-01-21
+  status: todo
+- slug: tamakake-1t-miman
+  keyword: 玉掛け特別教育 1t未満 一人親方
+  cluster: kyouiku
+  courses: [tamakake]
+  priority: 2
+  due: 2027-01-23
+  status: todo
+- slug: kensaku-toishi
+  keyword: 自由研削砥石 特別教育 グラインダー 一人親方
+  cluster: kyouiku
+  courses: [kensaku]
+  priority: 2
+  due: 2027-01-25
+  status: todo
+- slug: kousho-sagyousha-tokubetsu
+  keyword: 高所作業車 特別教育 10m未満 費用
+  cluster: kyouiku
+  courses: [kousho-sagyousha]
+  priority: 2
+  due: 2027-01-27
+  status: todo
+- slug: arc-yousetsu-tokubetsu
+  keyword: アーク溶接 特別教育 費用 日数
+  cluster: kyouiku
+  courses: [arc]
+  priority: 2
+  due: 2027-01-29
+  status: todo
+- slug: rope-kousho
+  keyword: ロープ高所作業 特別教育 一人親方
+  cluster: kyouiku
+  courses: [rope]
+  priority: 2
+  due: 2027-01-31
+  status: todo
+- slug: kogata-crane-tokubetsu
+  keyword: クレーン 5t未満 特別教育 一人親方
+  cluster: kyouiku
+  courses: [kogata-crane]
+  priority: 3
+  due: 2027-02-02
+  status: todo
+- slug: shuuryoushou-saihakkou
+  keyword: 特別教育 修了証 再発行 なくした
+  cluster: kyouiku
+  priority: 3
+  due: 2027-02-04
+  status: todo
+- slug: tokubetsu-to-ginou-chigai
+  keyword: 特別教育 技能講習 違い 一人親方
+  cluster: kyouiku
+  priority: 2
+  due: 2027-02-06
+  status: todo
+- slug: daiku-hitsuyou-koushuu
+  keyword: 大工 一人親方 必要な講習
+  cluster: gyoushu
+  trades: [daiku]
+  priority: 2
+  due: 2027-02-08
+  status: todo
+- slug: denki-kouji-hitsuyou-koushuu
+  keyword: 電気工事 一人親方 特別教育
+  cluster: gyoushu
+  trades: [denki]
+  priority: 2
+  due: 2027-02-10
+  status: todo
+- slug: kaitai-hitsuyou-koushuu
+  keyword: 解体 一人親方 必要な資格 講習
+  cluster: gyoushu
+  trades: [kaitai]
+  priority: 2
+  due: 2027-02-12
+  status: todo
+- slug: tosou-hitsuyou-koushuu
+  keyword: 塗装 一人親方 特別教育 フルハーネス
+  cluster: gyoushu
+  trades: [tosou]
+  priority: 3
+  due: 2027-02-14
+  status: todo
+- slug: yane-hitsuyou-koushuu
+  keyword: 屋根 板金 一人親方 特別教育 石綿
+  cluster: gyoushu
+  trades: [yane]
+  priority: 3
+  due: 2027-02-16
+  status: todo
+- slug: setsubi-hitsuyou-koushuu
+  keyword: 設備 配管 一人親方 必要な講習
+  cluster: gyoushu
+  trades: [setsubi]
+  priority: 3
+  due: 2027-02-18
+  status: todo
+- slug: naisou-hitsuyou-koushuu
+  keyword: 内装 一人親方 特別教育
+  cluster: gyoushu
+  trades: [naisou]
+  priority: 3
+  due: 2027-02-20
+  status: todo
+- slug: gaikou-hitsuyou-koushuu
+  keyword: 外構 土木 一人親方 ミニユンボ 資格
+  cluster: gyoushu
+  trades: [gaikou]
+  priority: 3
+  due: 2027-02-22
+  status: todo
+- slug: tobi-hitsuyou-koushuu
+  keyword: 鳶 一人親方 足場 資格
+  cluster: gyoushu
+  trades: [tobi]
+  priority: 3
+  due: 2027-02-24
+  status: todo
+- slug: 3gatsu-kakekomi
+  keyword: 特別教育 3月 日程 空き 間に合う
+  cluster: kyouiku
+  priority: 1
+  due: 2027-02-15
+  status: todo
+- slug: rousai-tokubetsu-kanyu-erabikata
+  keyword: 一人親方 労災特別加入 選び方 費用
+  cluster: keiei
+  priority: 2
+  due: 2027-01-20
+  status: todo
+- slug: rousai-tokubetsu-kanyu-kyuufu
+  keyword: 一人親方 労災 特別加入 給付基礎日額 決め方
+  cluster: keiei
+  priority: 3
+  due: 2027-02-01
+  status: todo
+- slug: kakutei-shinkoku-kaikei-soft
+  keyword: 一人親方 確定申告 会計ソフト
+  cluster: keiei
+  priority: 2
+  due: 2027-02-05
+  status: todo
+- slug: koushuu-hiyou-keihi
+  keyword: 特別教育 受講料 経費 勘定科目 一人親方
+  cluster: keiei
+  priority: 2
+  due: 2027-02-25
+  status: todo
+- slug: full-harness-shinkikaku-erabikata
+  keyword: フルハーネス 新規格 選び方 一人親方
+  cluster: keiei
+  courses: [full-harness]
+  priority: 3
+  due: 2027-03-01
+  status: todo
+- slug: genba-nyuujou-shorui
+  keyword: 一人親方 現場入場 書類 修了証
+  cluster: keiei
+  priority: 3
+  due: 2027-03-05
+  status: todo
+- slug: motouke-jukou-kakunin
+  keyword: 一人親方 特別教育 元請 確認 方法
+  cluster: motouke
+  priority: 2
+  due: 2027-03-10
+  status: todo
+- slug: motouke-saigai-houkoku-nagare
+  keyword: 個人事業者 災害報告 特定注文者 流れ
+  cluster: motouke
+  priority: 2
+  due: 2027-01-10
+  status: todo
+- slug: motouke-hairyo-gimu
+  keyword: 注文者 配慮義務 一人親方 安衛法
+  cluster: motouke
+  priority: 3
+  due: 2027-03-15
+  status: todo

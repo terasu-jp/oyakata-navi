@@ -5,12 +5,15 @@ import { tradeBySlug } from '../../data/trades';
 import { upcoming, SCHEDULE_FETCHED } from '../../data/schedules';
 import ScheduleTable from '../../components/ScheduleTable.astro';
 import { SOURCES } from '../../site';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import { relatedArticles } from '../../data/articles';
 export function getStaticPaths() { return courses.map((c) => ({ params: { slug: c.slug } })); }
 const c = bySlug[Astro.params.slug!];
 const upgrade = c.upgradeSlug ? bySlug[c.upgradeSlug] : null;
 const lower = courses.find((x) => x.upgradeSlug === c.slug);
 const sched = upcoming().filter((s) => s.course === c.slug);
 const isSp = c.type === '特別教育';
+const related = await relatedArticles({ courses: [c.slug], limit: 6 });
 const title = isSp ? `一人親方の${c.short}｜2027年義務化・対象・時間・受講先` : `${c.short}｜一人親方に必要な場合と受講先`;
 const desc = `${c.name}は、${c.who}に必要です。${c.hours ? '標準時間は' + c.hours + '。' : ''}一人親方の受講義務、省略できる場合、全国の日程と受講先をまとめました。`;
 const faq = [
@@ -52,6 +55,8 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
     <h2>この講習が関係する業種</h2>
     <p>{c.trades.map((t) => <a href={`/gyoushu/${t}/`} style="margin-right:12px">{tradeBySlug[t].name}</a>)}</p>
   </>}
+
+  <RelatedArticles items={related} heading={`${c.short}の解説記事`} />
 
   <h2>よくある質問</h2>
   {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
