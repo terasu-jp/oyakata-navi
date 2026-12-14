@@ -59,6 +59,9 @@ jobs:
           path: dist
       - uses: actions/deploy-pages@v4
         id: deploy
+      - name: 今日更新した記事を検索エンジンに通知（IndexNow）
+        continue-on-error: true
+        run: node scripts/indexnow.mjs
 
       - name: 日程の取得に失敗したら Issue で知らせる
         if: steps.fetch.outcome == 'failure'
