@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allArticles, fmtDate } from '../../data/articles';
+import { CLUSTERS, type ClusterKey } from '../../content.config';
+const list = await allArticles();
+const groups = (Object.keys(CLUSTERS) as ClusterKey[]).map((k) => ({ k, name: CLUSTERS[k].name, items: list.filter((a) => a.data.cluster === k) })).filter((g) => g.items.length);
+---
+<Base title="解説記事一覧｜一人親方の特別教育・労災・現場のルール" description="2027年の一人親方の特別教育義務化、災害報告、講習の費用や時間、労災特別加入など、一人親方が現場で困らないための解説記事の一覧です。" crumbs={[{ name: '解説記事', href: '/kiji/' }]}>
+  <h1>解説記事一覧</h1>
+  <p>一人親方が2027年の義務化に備えるための記事を、テーマ別にまとめています。</p>
+  {groups.length === 0 && <p>記事は準備中です。</p>}
+  {groups.map((g) => <>
+    <h2>{g.name}</h2>
+    <ul class="kiji-list">{g.items.map((a) => <li><a href={`/kiji/${a.id}/`}>{a.data.title}</a> <span class="note">{fmtDate(a.data.updated)}</span></li>)}</ul>
+  </>)}
+</Base>

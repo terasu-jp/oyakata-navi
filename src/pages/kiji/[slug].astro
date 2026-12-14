@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import { render } from 'astro:content';
+import { allArticles, relatedArticles, fmtDate } from '../../data/articles';
+import { CLUSTERS } from '../../content.config';
+import { bySlug } from '../../data/courses';
+import { SITE_NAME } from '../../site';
+export async function getStaticPaths() {
+  return (await allArticles()).map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const d = a.data;
+const { Content } = await render(a);
+const cl = CLUSTERS[d.cluster];
+const related = await relatedArticles({ cluster: d.cluster, courses: d.courses, trades: d.trades, exclude: a.id, limit: 4 });
+const courseLinks = d.courses.map((s) => bySlug[s]).filter(Boolean);
+const url = new URL(`/kiji/${a.id}/`, Astro.site).href;
+const ld: object[] = [{
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description,
+  datePublished: d.published.toISOString().slice(0, 10), dateModified: d.updated.toISOString().slice(0, 10),
+  mainEntityOfPage: url, author: { '@type': 'Organization', name: SITE_NAME, url: Astro.site?.href },
+  publisher: { '@type': 'Organization', name: SITE_NAME },
+}];
+if (d.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base title={d.title} description={d.description} crumbs={[{ name: '解説記事', href: '/kiji/' }, { name: d.title, href: `/kiji/${a.id}/` }]} jsonld={ld}>
+  <article class="kiji">
+    <h1>{d.title}</h1>
+    <p class="note">{cl.name}｜公開 {fmtDate(d.published)}{d.updated.getTime() !== d.published.getTime() && `｜更新 ${fmtDate(d.updated)}`}</p>
+    {d.ad && <p class="note ad">この記事には広告（アフィリエイトリンク）を含みます。</p>}
+    <Content />
+    {d.faq.length > 0 && <>
+      <h2>よくある質問</h2>
+      {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </>}
+    {courseLinks.length > 0 && <>
+      <h2>講習の日程と受講先</h2>
+      <ul>{courseLinks.map((c) => <li><a href={`/kyouiku/${c.slug}/`}>{c.name}</a>（全国の日程あり）</li>)}</ul>
+    </>}
+    <p class="card">何を受ければいいか迷ったら <a class="btn" href="/shindan/">3つの質問で診断する</a></p>
+    <h2>出典</h2>
+    <ul class="note">{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul>
+  </article>
+  <RelatedArticles items={related} />
+  <p class="note"><a href={cl.pillar}>{cl.name}の一覧へ</a>　<a href="/kiji/">解説記事の一覧へ</a></p>
+</Base>

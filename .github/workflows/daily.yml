@@ -52,6 +52,8 @@ jobs:
         run: npx astro build
         env:
           SITE_URL: https://oyakata.terasu.jpn.com
+      - name: 記事の品質チェック（NG なら公開しない）
+        run: npm run check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

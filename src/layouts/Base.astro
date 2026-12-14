@@ -75,6 +75,9 @@ const lds = [...jsonld, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       .scroll { overflow-x:auto; }
       details { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin:8px 0; }
       summary { font-weight:700; cursor:pointer; }
+      .kiji-list li { margin:4px 0; }
+      article.kiji table { margin:8px 0; }
+      .ad { background:#f0f2f5; padding:4px 8px; border-radius:4px; display:inline-block; }
     </style>
   </head>
   <body>
@@ -88,6 +91,7 @@ const lds = [...jsonld, ...(breadcrumbLd ? [breadcrumbLd] : [])];
           <a href="/nittei/">日程を探す</a>
           <a href="/area/">都道府県</a>
           <a href="/seido/">制度の解説</a>
+          <a href="/kiji/">解説記事</a>
         </nav>
       </div>
     </header>

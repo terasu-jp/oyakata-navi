@@ -33,6 +33,8 @@ npm run build
 - src/data/providers.ts               都道府県と講習機関
 - src/data/raw/kensaibou-schedules.txt 講習日程（自動更新）
 - src/data/raw/kensaibou-branches.json 建災防支部の電話・サイト（自動更新）
+- src/content/kiji/                   解説記事（毎朝 Claude が追加。手順は content-plan/ROUTINE.md）
+- content-plan/backlog.yml            記事の優先リスト
 
 ## 初回の公開手順
 

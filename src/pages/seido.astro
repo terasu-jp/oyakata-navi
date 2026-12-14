@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SOURCES } from '../site';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import { relatedArticles } from '../data/articles';
+const related = await relatedArticles({ cluster: 'seido', limit: 20 });
 const faq = [
   { q: '一人親方の特別教育はいつから義務ですか？', a: '2027年4月1日からです。労働者と同じ場所で危険・有害な業務をする場合、作業の前に特別教育を受けておく必要があります。' },
   { q: '違反するとどうなりますか？', a: '受講しないまま対象の作業をすると罰則の対象になり得ます。また、元請が現場への入場時に修了証の提示を求めるケースが増えると見込まれます。' },
@@ -27,6 +30,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
   <p>免許を持っている、技能講習を修了している、労働者時代に特別教育を受けた、など十分な知識・技能があると認められる場合は、科目の全部または一部を省略できます。</p>
   <h2>よくある質問</h2>
   {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+  <RelatedArticles items={related} heading="制度をもっと詳しく（解説記事）" />
   <h2>出典</h2>
   <ul>
     {Object.values(SOURCES).map((s) => <li><a href={s.url}>{s.name}</a></li>)}
