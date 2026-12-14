@@ -7,6 +7,7 @@ import ScheduleTable from '../../components/ScheduleTable.astro';
 import { SOURCES } from '../../site';
 import { courseIcon } from '../../data/icons';
 import Cta from '../../components/zukai/Cta.astro';
+import Ketsuron from '../../components/zukai/Ketsuron.astro';
 import RelatedArticles from '../../components/RelatedArticles.astro';
 import { relatedArticles } from '../../data/articles';
 export function getStaticPaths() { return courses.map((c) => ({ params: { slug: c.slug } })); }
@@ -22,6 +23,13 @@ const faq = [
   ...(isSp ? [{ q: `一人親方も${c.short}を受ける必要がありますか？`, a: `2027年4月1日から、労働者と同じ場所で対象の作業をする一人親方は、作業の前に受講しておく必要があります（${c.basis}、基発0526第1号）。` }] : [{ q: `一人親方も${c.short}が必要ですか？`, a: `はい。就業制限業務は資格のない人が行ってはならないため、一人親方本人にも以前から必要です（${c.basis}）。` }]),
   ...c.faq,
 ];
+// 冒頭の「要点はコレだけ」カード（読まない人もここだけ見れば分かるように）
+const points = [
+  isSp ? '**2027年4月1日**から一人親方も受講が義務（労働者と同じ現場の場合）' : '一人親方本人にも**以前から必要**（資格がないと作業できない）',
+  ...(c.hours ? [`時間の目安は**${c.hours}**`] : []),
+  ...(isSp ? ['会社員時代の修了証や免許があれば**省略できる科目あり**'] : []),
+  sched.length ? `全国の日程を**${sched.length}件**掲載中（このページの下）` : '今は建災防の日程なし。**都道府県のページ**から受講先へ',
+];
 const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base title={title} description={desc} crumbs={[{ name: '講習一覧', href: '/kyouiku/' }, { name: c.short, href: `/kyouiku/${c.slug}/` }]} jsonld={ld}>
@@ -35,6 +43,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
     <tr><th>現場での例</th><td>{c.examples.join('、')}</td></tr>
     {c.boundary && <tr><th>上位資格との境目</th><td>{c.boundary}</td></tr>}
   </table>
+  <Ketsuron items={points} />
   {(upgrade || lower) && <p>関連: {upgrade && <a href={`/kyouiku/${upgrade.slug}/`}>{upgrade.short}</a>}{lower && <a href={`/kyouiku/${lower.slug}/`}>{lower.short}</a>}</p>}
 
   {isSp && <>
