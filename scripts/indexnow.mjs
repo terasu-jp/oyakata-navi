@@ -16,7 +16,7 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
   if (!m) continue;
   const fm = yaml.load(m[1]);
   if (fm.draft) continue;
-  if (new Date(fm.updated).toISOString().slice(0, 10) === today) urls.add(`https://${HOST}/kiji/${f.replace(/\.md$/, '')}/`);
+  if (new Date(fm.updated).toISOString().slice(0, 10) === today) urls.add(`https://${HOST}/kiji/${f.replace(/\.mdx?$/, '')}/`);
 }
 if (!urls.size) { console.log('今日更新した記事はありません'); process.exit(0); }
 urls.add(`https://${HOST}/`); urls.add(`https://${HOST}/kiji/`);

@@ -6,12 +6,17 @@ import { allArticles, relatedArticles, fmtDate } from '../../data/articles';
 import { CLUSTERS } from '../../content.config';
 import { bySlug } from '../../data/courses';
 import { SITE_NAME } from '../../site';
+import Ketsuron from '../../components/zukai/Ketsuron.astro';
+import Cta from '../../components/zukai/Cta.astro';
+import { zukai } from '../../components/zukai';
 export async function getStaticPaths() {
   return (await allArticles()).map((a) => ({ params: { slug: a.id }, props: { a } }));
 }
 const { a } = Astro.props;
 const d = a.data;
-const { Content } = await render(a);
+const { Content, headings } = await render(a);
+const h2s = headings.filter((h) => h.depth === 2);
+const mins = Math.max(1, Math.round((a.body ?? '').replace(/<[^>]+>|[#*|`>\-\s]/g, '').length / 600));
 const cl = CLUSTERS[d.cluster];
 const related = await relatedArticles({ cluster: d.cluster, courses: d.courses, trades: d.trades, exclude: a.id, limit: 4 });
 const courseLinks = d.courses.map((s) => bySlug[s]).filter(Boolean);
@@ -29,7 +34,10 @@ if (d.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage'
     <h1>{d.title}</h1>
     <p class="note">{cl.name}｜公開 {fmtDate(d.published)}{d.updated.getTime() !== d.published.getTime() && `｜更新 ${fmtDate(d.updated)}`}</p>
     {d.ad && <p class="note ad">この記事には広告（アフィリエイトリンク）を含みます。</p>}
-    <Content />
+    <span class="readtime">約{mins}分で読める</span>
+    <Ketsuron items={d.summary} />
+    {h2s.length >= 3 && <ul class="toc">{h2s.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>}
+    <Content components={zukai} />
     {d.faq.length > 0 && <>
       <h2>よくある質問</h2>
       {d.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
@@ -38,10 +46,11 @@ if (d.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage'
       <h2>講習の日程と受講先</h2>
       <ul>{courseLinks.map((c) => <li><a href={`/kyouiku/${c.slug}/`}>{c.name}</a>（全国の日程あり）</li>)}</ul>
     </>}
-    <p class="card">何を受ければいいか迷ったら <a class="btn" href="/shindan/">3つの質問で診断する</a></p>
+    <Cta href="/shindan/" icon="診" label="自分に必要な講習を診断する" sub="3つの質問に答えるだけ・1分" />
     <h2>出典</h2>
     <ul class="note">{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul>
   </article>
+  <a class="z-cta line" href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`} rel="noopener" target="_blank"><span class="z-cta-icon" aria-hidden="true">送</span><span><strong>仲間にLINEで送る</strong><small>現場の仲間・親方にも教えてやってください</small></span><span class="z-cta-go" aria-hidden="true">›</span></a>
   <RelatedArticles items={related} />
   <p class="note"><a href={cl.pillar}>{cl.name}の一覧へ</a>　<a href="/kiji/">解説記事の一覧へ</a></p>
 </Base>

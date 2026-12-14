@@ -1,0 +1,20 @@
+---
+// 手順の矢印図。番号は壱・弐・参。icon は漢字一文字（例: '治'）。絵文字は使わない。
+interface Step { icon?: string; title: string; text?: string }
+interface Props { steps: Step[]; title?: string }
+const { steps, title } = Astro.props;
+import { KANSUJI } from '../../data/icons';
+---
+<figure class="z-steps">
+  {title && <figcaption>{title}</figcaption>}
+  <ol>
+    {steps.map((s, i) => <>
+      <li>
+        <span class="z-num">{KANSUJI[i] ?? i + 1}</span>
+        {s.icon && <span class="z-icon kanji" aria-hidden="true">{s.icon}</span>}
+        <span class="z-body"><strong>{s.title}</strong>{s.text && <span class="z-text">{s.text}</span>}</span>
+      </li>
+      {i < steps.length - 1 && <li class="z-arrow" aria-hidden="true">▼</li>}
+    </>)}
+  </ol>
+</figure>

@@ -1,0 +1,19 @@
+---
+// 人・モノの流れ図（横並び、スマホでは縦）。icon は漢字一文字（例: '親' '元' '署'）。絵文字は使わない。
+interface Node { icon?: string; label: string; sub?: string; me?: boolean }
+interface Props { nodes: Node[]; arrows?: string[]; title?: string }
+const { nodes, arrows = [], title } = Astro.props;
+---
+<figure class="z-flow">
+  {title && <figcaption>{title}</figcaption>}
+  <div class="z-flow-row">
+    {nodes.map((n, i) => <>
+      <div class:list={['z-node', { me: n.me }]}>
+        {n.icon && <div class="z-node-icon" aria-hidden="true">{n.icon}</div>}
+        <div class="z-node-label">{n.label}</div>
+        {n.sub && <div class="z-node-sub">{n.sub}</div>}
+      </div>
+      {i < nodes.length - 1 && <div class="z-flow-arrow"><span class="z-arr" aria-hidden="true">▶</span>{arrows[i] && <span class="z-arr-label">{arrows[i]}</span>}</div>}
+    </>)}
+  </div>
+</figure>

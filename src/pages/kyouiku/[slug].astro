@@ -5,6 +5,8 @@ import { tradeBySlug } from '../../data/trades';
 import { upcoming, SCHEDULE_FETCHED } from '../../data/schedules';
 import ScheduleTable from '../../components/ScheduleTable.astro';
 import { SOURCES } from '../../site';
+import { courseIcon } from '../../data/icons';
+import Cta from '../../components/zukai/Cta.astro';
 import RelatedArticles from '../../components/RelatedArticles.astro';
 import { relatedArticles } from '../../data/articles';
 export function getStaticPaths() { return courses.map((c) => ({ params: { slug: c.slug } })); }
@@ -23,6 +25,7 @@ const faq = [
 const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base title={title} description={desc} crumbs={[{ name: '講習一覧', href: '/kyouiku/' }, { name: c.short, href: `/kyouiku/${c.slug}/` }]} jsonld={ld}>
+  <div class="tag" style="font-size:34px;width:60px;height:60px;margin-top:8px" aria-hidden="true">{courseIcon[c.slug] ?? '講'}</div>
   <h1><span class={isSp ? 'badge' : 'badge skill'}>{c.type}</span>{c.name}</h1>
   <p><strong>{c.who}</strong>に必要な{c.type}です。{isSp ? '2027年4月1日から、労働者と同じ現場で作業する一人親方にも受講が義務付けられます。' : '一人親方本人にも以前から必要です。'}</p>
   <table>
@@ -49,7 +52,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
     <p><a href={`/nittei/?c=${c.slug}`}>{c.short}の日程をすべて見る（{sched.length}件）</a></p>
     <p class="note">出典: 建災防「講習日程一覧」（{SCHEDULE_FETCHED}取得）</p>
   </> : <p class="card">いま公開されている建災防の日程はありません。<a href="/area/">都道府県のページ</a>から講習機関に直接問い合わせてください。</p>}
-  <p><a class="btn" href="/area/">都道府県から受講先を探す</a></p>
+  <Cta href="/area/" icon="地" label="都道府県から受講先を探す" sub="近くの講習機関の連絡先" />
 
   {c.trades.length > 0 && <>
     <h2>この講習が関係する業種</h2>

@@ -13,7 +13,9 @@ const err = (f, m) => errors.push(`${f}: ${m}`);
 
 const PRIMARY = [/\.go\.jp$/, /\.lg\.jp$/, /(^|\.)e-gov\.go\.jp$/, /(^|\.)kensaibou\.or\.jp$/, /(^|\.)jisha\.or\.jp$/, /(^|\.)jaish\.gr\.jp$/];
 const STRICT_CLUSTERS = new Set(['seido', 'kyouiku', 'motouke']); // 法令が絡むので一次情報2つ以上
-const MIN_CHARS = 1500;
+const MIN_CHARS = 1000; // 図解の中の文字も含む。読むのが苦手な読者向けに、文字数より図解で厚くする
+const MIN_ZUKAI = 2; // 図解パーツ（Flow/Steps/MaruBatsu/Check/Point/Cta 等）の最低数
+const MAX_PARA = 120; // 1段落（1行）の最大文字数
 const MIN_LINKS = 3;
 const BANNED = ['いかがでしたか', 'いかがでしょうか', '〇〇', 'XX', 'TODO', 'lorem', 'として知られています'];
 
@@ -25,7 +27,7 @@ const pageExists = (href) => {
 };
 
 // ---- 記事ごとのチェック ----
-const files = fs.existsSync(KIJI) ? fs.readdirSync(KIJI).filter((f) => f.endsWith('.md')) : [];
+const files = fs.existsSync(KIJI) ? fs.readdirSync(KIJI).filter((f) => /\.mdx?$/.test(f)) : [];
 const keywords = new Map();
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 for (const f of files) {
@@ -35,7 +37,8 @@ for (const f of files) {
   const fm = yaml.load(m[1]);
   const body = m[2];
   if (fm.draft) continue;
-  if (!/^[a-z0-9-]+\.md$/.test(f)) err(f, 'ファイル名は半角英小文字・数字・ハイフンのみ');
+  if (!/^[a-z0-9-]+\.mdx$/.test(f)) err(f, '記事は .mdx で書く（図解パーツを使うため）');
+  if (!/^[a-z0-9-]+\.mdx?$/.test(f)) err(f, 'ファイル名は半角英小文字・数字・ハイフンのみ');
 
   const kw = String(fm.keyword ?? '').trim();
   if (!kw) err(f, 'keyword がありません');
@@ -44,6 +47,16 @@ for (const f of files) {
 
   const text = body.replace(/```[\s\S]*?```/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[#>*|`\-\s]/g, '');
   if (text.length < MIN_CHARS) err(f, `本文が短すぎます（${text.length}字 < ${MIN_CHARS}字）`);
+
+  const zukai = (body.match(/<(Flow|Steps|MaruBatsu|Check|Point|Cta|Ketsuron)\b/g) ?? []).filter((t) => !/Cta/.test(t));
+  if (zukai.length < MIN_ZUKAI) err(f, `図解パーツが少ない（${zukai.length}個 < ${MIN_ZUKAI}個。Cta は数えない）`);
+  if (!Array.isArray(fm.summary) || fm.summary.length < 2) err(f, 'summary（結論カード）が2行以上必要');
+  for (const line of body.split('\n')) {
+    const t = line.trim();
+    if (!t || /^[<{#|!\-]/.test(t) || /^\d+\./.test(t) || /^[a-z]+[:=]/.test(t) || /^['"\]\)}]/.test(t)) continue;
+    const plain = t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, '');
+    if (plain.length > MAX_PARA) err(f, `段落が長すぎます（${plain.length}字 > ${MAX_PARA}字）: ${plain.slice(0, 20)}…`);
+  }
 
   const links = [...body.matchAll(/\]\((\/[^)\s]*)\)/g)].map((x) => x[1]);
   if (new Set(links).size < MIN_LINKS) err(f, `内部リンクが少ない（${new Set(links).size}本 < ${MIN_LINKS}本）`);
@@ -55,6 +68,7 @@ for (const f of files) {
   const need = STRICT_CLUSTERS.has(fm.cluster) ? 2 : 1;
   if (primary.length < need) err(f, `一次情報（go.jp・e-Gov・建災防など）の出典が ${primary.length} 件（${need}件以上必要）`);
 
+  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(body)) err(f, '絵文字は使わない（幼稚に見える）。アイコンは漢字一文字で');
   for (const b of BANNED) if (body.includes(b)) err(f, `使わない表現・仮置きが残っています:「${b}」`);
   if (/https?:\/\/(?!oyakata\.terasu\.jpn\.com)[^\s)]+/.test(body) && fm.ad !== true && /a8\.net|moshimo|amzn|amazon\.co\.jp|valuecommerce|afl\./.test(body))
     err(f, '広告リンクがあるのに ad: true がありません');

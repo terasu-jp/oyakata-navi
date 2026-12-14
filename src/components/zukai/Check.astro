@@ -1,0 +1,9 @@
+---
+// やることチェックリスト（見た目だけ。押すとチェックが付く）
+interface Props { items: string[]; title?: string }
+const { items, title = '今やっとくこと' } = Astro.props;
+---
+<figure class="z-check">
+  <figcaption><span class="tag">確認</span>{title}</figcaption>
+  <ul>{items.map((t) => <li><label><input type="checkbox" /> <span>{t}</span></label></li>)}</ul>
+</figure>

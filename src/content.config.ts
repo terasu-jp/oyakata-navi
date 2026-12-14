@@ -13,7 +13,7 @@ export const CLUSTERS = {
 export type ClusterKey = keyof typeof CLUSTERS;
 
 const kiji = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/kiji' }),
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/kiji' }),
   schema: z.object({
     title: z.string().min(10).max(60),
     description: z.string().min(50).max(160),
@@ -22,6 +22,7 @@ const kiji = defineCollection({
     courses: z.array(z.string()).default([]), // 関係する講習slug
     trades: z.array(z.string()).default([]), // 関係する業種slug
     sources: z.array(z.object({ name: z.string(), url: z.string().url() })).min(2),
+    summary: z.array(z.string().max(60)).min(2).max(4), // 記事冒頭の「結論」カード（1行ずつ短く）
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     published: z.coerce.date(),
     updated: z.coerce.date(),
