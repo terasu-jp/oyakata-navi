@@ -1,0 +1,9 @@
+---
+// 記事冒頭の結論カード。読まない人もここだけ見れば分かるように。
+interface Props { items: string[]; title?: string }
+const { items, title = '要点はコレだけ' } = Astro.props;
+---
+<section class="z-ketsuron">
+  <div class="z-ketsuron-h">{title}</div>
+  <ol>{items.map((t) => <li set:html={t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')} />)}</ol>
+</section>

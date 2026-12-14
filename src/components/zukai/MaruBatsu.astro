@@ -1,0 +1,12 @@
+---
+// ○×比較。ok: 当てはまる／必要、ng: 当てはまらない／不要
+interface Props { ok: string[]; ng: string[]; okTitle?: string; ngTitle?: string; title?: string }
+const { ok, ng, okTitle = '必要', ngTitle = '不要', title } = Astro.props;
+---
+<figure class="z-mb">
+  {title && <figcaption>{title}</figcaption>}
+  <div class="z-mb-grid">
+    <div class="z-mb-col ok"><div class="z-mb-h"><span class="mk">〇</span>{okTitle}</div><ul>{ok.map((t) => <li>{t}</li>)}</ul></div>
+    <div class="z-mb-col ng"><div class="z-mb-h"><span class="mk">✕</span>{ngTitle}</div><ul>{ng.map((t) => <li>{t}</li>)}</ul></div>
+  </div>
+</figure>

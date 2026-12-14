@@ -1,5 +1,6 @@
 ---
 import { SITE_NAME, SITE_DESC } from '../site';
+import '../styles/global.css';
 interface Crumb { name: string; href: string }
 interface Props {
   title: string;
@@ -38,52 +39,17 @@ const lds = [...jsonld, ...(breadcrumbLd ? [breadcrumbLd] : [])];
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛑</text></svg>" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23111'/><text x='50' y='.8em' font-size='80' text-anchor='middle' fill='%23c9a227' font-weight='900'>親</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" />
     {lds.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
-    <style is:global>
-      :root { --ink:#1d232a; --sub:#5b6673; --line:#e3e7ec; --bg:#f6f7f9; --brand:#e8620c; --brand-d:#b94c07; --ok:#1f7a4d; --card:#fff; }
-      * { box-sizing: border-box; }
-      body { margin:0; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; font-size:16px; }
-      a { color:#0b5cad; }
-      header.site { background:#1d232a; color:#fff; }
-      header.site .in { max-width:920px; margin:0 auto; padding:10px 16px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
-      header.site a.logo { color:#fff; font-weight:700; text-decoration:none; font-size:17px; }
-      header.site nav { display:flex; gap:14px; font-size:14px; flex-wrap:wrap; }
-      header.site nav a { color:#d9dee4; text-decoration:none; }
-      main { max-width:920px; margin:0 auto; padding:20px 16px 48px; }
-      h1 { font-size:26px; line-height:1.4; margin:8px 0 12px; }
-      h2 { font-size:20px; margin:32px 0 10px; padding-left:10px; border-left:5px solid var(--brand); }
-      h3 { font-size:17px; margin:20px 0 6px; }
-      .crumbs { font-size:13px; color:var(--sub); }
-      .crumbs a { color:var(--sub); }
-      .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:12px 0; }
-      .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
-      .grid a.card { display:block; text-decoration:none; color:inherit; margin:0; }
-      .grid a.card:hover { border-color:var(--brand); }
-      .badge { display:inline-block; font-size:12px; padding:1px 8px; border-radius:99px; background:#fde8d9; color:var(--brand-d); font-weight:700; margin-right:6px; vertical-align:middle; }
-      .badge.skill { background:#dcefe5; color:var(--ok); }
-      .btn { display:inline-block; background:var(--brand); color:#fff; padding:12px 20px; border-radius:8px; text-decoration:none; font-weight:700; border:0; font-size:16px; cursor:pointer; }
-      .btn:hover { background:var(--brand-d); }
-      table { border-collapse:collapse; width:100%; background:#fff; font-size:15px; }
-      th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
-      th { background:#f0f2f5; white-space:nowrap; }
-      .note { font-size:13px; color:var(--sub); }
-      .warn { background:#fff7e6; border:1px solid #f3d29b; border-radius:8px; padding:12px 14px; font-size:14px; }
-      footer.site { border-top:1px solid var(--line); background:#fff; font-size:13px; color:var(--sub); }
-      footer.site .in { max-width:920px; margin:0 auto; padding:20px 16px; }
-      footer.site a { color:var(--sub); }
-      .scroll { overflow-x:auto; }
-      details { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin:8px 0; }
-      summary { font-weight:700; cursor:pointer; }
-      .kiji-list li { margin:4px 0; }
-      article.kiji table { margin:8px 0; }
-      .ad { background:#f0f2f5; padding:4px 8px; border-radius:4px; display:inline-block; }
-    </style>
+    
   </head>
   <body>
     <header class="site">
       <div class="in">
-        <a class="logo" href="/">⛑ {SITE_NAME}</a>
+        <a class="logo" href="/">{SITE_NAME}</a>
         <nav>
           <a href="/shindan/">必要な教育の診断</a>
           <a href="/kyouiku/">講習一覧</a>
@@ -111,6 +77,10 @@ const lds = [...jsonld, ...(breadcrumbLd ? [breadcrumbLd] : [])];
         <p>© {SITE_NAME}</p>
       </div>
     </footer>
+    <nav class="stickybar" aria-label="よく使うボタン">
+      <a class="main" href="/shindan/">必要な講習を診断</a>
+      <a class="sub" href="/nittei/">日程を探す</a>
+    </nav>
     <!-- Cloudflare Web Analytics（Cookie なし） -->
     <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "aec0397a71d94a21ac351a395fde3d25"}'></script>
   </body>

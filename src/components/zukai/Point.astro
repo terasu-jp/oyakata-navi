@@ -1,0 +1,11 @@
+---
+// 吹き出し・注意書き。type: point（ポイント）/ warn（注意）/ money（お金）/ ok（安心）
+interface Props { type?: 'point' | 'warn' | 'money' | 'ok'; title?: string }
+const { type = 'point', title } = Astro.props;
+const icon = { point: '要', warn: '危', money: '銭', ok: '安' }[type];
+const label = title ?? { point: 'ここがキモ', warn: 'ここは要注意', money: 'カネの話', ok: '心配いらない' }[type];
+---
+<aside class:list={['z-point', type]}>
+  <div class="z-point-h"><span class="tag">{icon}</span>{label}</div>
+  <div class="z-point-b"><slot /></div>
+</aside>

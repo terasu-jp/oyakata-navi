@@ -1,0 +1,6 @@
+---
+// 大きいボタン。記事の途中や最後で、診断・日程へ送る。
+interface Props { href: string; label: string; sub?: string; icon?: string; class?: string }
+const { href, label, sub, icon, class: cls } = Astro.props;
+---
+<a class:list={['z-cta', cls]} href={href}>{icon && <span class="z-cta-icon" aria-hidden="true">{icon}</span>}<span><strong>{label}</strong>{sub && <small>{sub}</small>}</span><span class="z-cta-go" aria-hidden="true">›</span></a>

@@ -6,25 +6,36 @@ import { trades } from '../data/trades';
 import { prefectures, regions } from '../data/providers';
 import { upcoming, SCHEDULE_FETCHED } from '../data/schedules';
 import { allArticles } from '../data/articles';
+import { courseIcon, tradeIcon } from '../data/icons';
+import Steps from '../components/zukai/Steps.astro';
+import Cta from '../components/zukai/Cta.astro';
 const latest = (await allArticles()).slice(0, 5);
 const n = upcoming().length;
 const days = Math.ceil((new Date(ENFORCE_DATE + 'T00:00:00+09:00').getTime() - Date.now()) / 86400000);
 const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, description: SITE_DESC, url: Astro.site?.href }];
 ---
 <Base title={SITE_NAME} jsonld={ld}>
-  <section class="card" style="border-top:6px solid var(--brand)">
-    <p style="margin:0;font-weight:700;color:var(--brand-d)">2027年4月1日から、一人親方にも特別教育が義務化</p>
-    <h1>あなたに必要な特別教育が、3つの質問で分かります</h1>
-    <p>元請の社員と同じ現場で、フルハーネス・足場・低圧電気・ミニユンボなどの作業をする一人親方は、作業の前に特別教育を受けておく必要があります。何を受ければいいか、どこで受けられるかをまとめて調べられます。</p>
-    <p><a class="btn" href="/shindan/">無料で診断する（1分）</a>　<a href="/nittei/">全国の講習日程を探す（{n}件）</a></p>
-    <p class="note" id="countdown" data-days={days}>{days > 0 ? `施行まであと${days}日` : '施行済み'}</p>
+  <section class="hero">
+    <span class="kicker">2027年4月1日〜 義務化</span>
+    <h1>一人親方も、<br /><em>講習なし</em>じゃ<br />現場に入れなくなる。</h1>
+    <p class="count" id="countdown" data-days={days}>{days > 0 ? <>義務化まで あと<b>{days}</b>日</> : '義務化スタート済み'}</p>
+    <p style="margin:0;color:#ddd">何を受けりゃいいか、1分でわかる。</p>
   </section>
+  <Cta href="/shindan/" icon="診" label="必要な講習を診断する" sub="3つ選ぶだけ・登録なし・無料" />
+  <Cta href="/nittei/" icon="日" label={`全国の講習日程を探す（${n}件）`} sub="毎日更新" class="dark" />
 
-  <h2>2027年に何が変わる？</h2>
-  <table>
-    <tr><th>2027年1月1日</th><td>一人親方など個人事業者のケガ（業務上災害）を国に報告する制度が始まる</td></tr>
-    <tr><th>2027年4月1日</th><td>労働者と同じ場所で危険・有害な作業をする一人親方に、<strong>特別教育の受講</strong>、安全装置のない機械の使用禁止、特定の機械の定期自主検査が義務化</td></tr>
-  </table>
+  <h2>やることは3つだけ</h2>
+  <Steps steps={[
+    { icon: '診', title: '診断する', text: '自分の作業を選ぶと、必要な講習が出る' },
+    { icon: '探', title: '日程を選ぶ', text: '近くの会場・空いてる日を探す' },
+    { icon: '証', title: '受講して修了証をもらう', text: '元請に見せるから、修了証はなくさない' },
+  ]} />
+
+  <h2>2027年に変わること</h2>
+  <div class="z-mb-grid">
+    <div class="z-mb-col ok"><div class="z-mb-h">2027年1月1日</div>現場でケガをしたら、元請などが国に報告するしくみがスタート</div>
+    <div class="z-mb-col ng"><div class="z-mb-h">2027年4月1日</div>社員と同じ現場で危ない作業をする一人親方は、<strong>講習（特別教育）が必須</strong>に</div>
+  </div>
   <p class="note">出典: <a href={SOURCES.points.url}>{SOURCES.points.name}</a>、<a href={SOURCES.tsutatsu.url}>基発0526第1号</a>。<a href="/seido/">制度の詳しい解説</a></p>
 
   {latest.length > 0 && <>
@@ -34,19 +45,16 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_N
   </>}
 
   <h2>よく必要になる特別教育</h2>
-  <div class="grid">
+  <div class="icon-grid">
     {specialCourses.slice(0, 8).map((c) => (
-      <a class="card" href={`/kyouiku/${c.slug}/`}>
-        <span class="badge">特別教育</span><strong>{c.short}</strong>
-        <div class="note">{c.hours}</div>
-      </a>
+      <a href={`/kyouiku/${c.slug}/`}><span class="ic" aria-hidden="true">{courseIcon[c.slug] ?? '講'}</span>{c.short.replace('特別教育', '')}<small>{c.hours?.match(/計?[0-9.]+時間/)?.[0] ?? ''}</small></a>
     ))}
   </div>
   <p><a href="/kyouiku/">すべての講習を見る</a></p>
 
   <h2>業種から探す</h2>
-  <div class="grid">
-    {trades.map((t) => <a class="card" href={`/gyoushu/${t.slug}/`}><strong>{t.name}の一人親方</strong></a>)}
+  <div class="icon-grid">
+    {trades.map((t) => <a href={`/gyoushu/${t.slug}/`}><span class="ic" aria-hidden="true">{tradeIcon[t.slug] ?? '職'}</span>{t.name}</a>)}
   </div>
 
   <h2>都道府県から受講先を探す</h2>
