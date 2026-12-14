@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, SITE_DESC } from '../site';
+import { SITE_NAME, SITE_DESC, GA4_ID } from '../site';
 import '../styles/global.css';
 interface Crumb { name: string; href: string }
 interface Props {
@@ -45,6 +45,17 @@ const lds = [...jsonld, ...(breadcrumbLd ? [breadcrumbLd] : [])];
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap" />
     {lds.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
     
+    {GA4_ID && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`}></script>
+        <script is:inline define:vars={{ id: GA4_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', id);
+        </script>
+      </>
+    )}
   </head>
   <body>
     <header class="site">
