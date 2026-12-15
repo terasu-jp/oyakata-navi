@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -54,11 +54,19 @@ jobs:
           SITE_URL: https://oyakata.terasu.jpn.com
       - name: 記事の品質チェック（NG なら公開しない）
         run: npm run check
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
       - uses: actions/deploy-pages@v4
         id: deploy
+        continue-on-error: true
+      # 直後だとアップロードした成果物がまだ見つからず失敗することがある（2026-12 に何度も発生）ので、待って再試行
+      - name: 公開に失敗したら30秒待って再試行
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - uses: actions/deploy-pages@v4
+        id: deploy2
+        if: steps.deploy.outcome == 'failure'
       - name: 今日更新した記事を検索エンジンに通知（IndexNow）
         continue-on-error: true
         run: node scripts/indexnow.mjs
