@@ -18,7 +18,7 @@
   cluster: seido
   priority: 1
   due: 2026-12-24
-  status: todo
+  status: done
 - slug: tokubetsu-kyouiku-bassoku
   keyword: 一人親方 特別教育 罰則 受けないと
   cluster: seido
@@ -295,3 +295,17 @@
   due: 2027-01-14
   status: todo
   memo: 足場の特別教育は2015年7月、フルハーネスは2019年2月から。それ以前に独立した人は職人時代の修了証がない（適用日は一次情報で要確認）
+- slug: kyouiku-hiyou-dare-ga-harau
+  keyword: 一人親方 特別教育 費用 誰が払う 元請
+  cluster: seido
+  priority: 2
+  due: 2027-01-10
+  status: todo
+  memo: 2026-12-16 リサーチで追加。費用負担の疑問が多い。注文者の配慮（経費確保）の通達を一次情報で確認して書く
+- slug: ichi-no-basho-to-onaji-basho
+  keyword: 一の場所 同一の場所 違い 一人親方
+  cluster: motouke
+  priority: 3
+  due: 2027-02-10
+  status: todo
+  memo: 2026-12-16 追加。元請・職長向け。onaji-basho-towa と検索意図が近いので、書く前に順位を見て既存記事を厚くする方で済むか判断
