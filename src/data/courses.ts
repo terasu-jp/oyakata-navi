@@ -14,6 +14,8 @@ export interface Course {
   who: string; // 必要になる作業
   examples: string[]; // 現場での具体例
   boundary?: string; // 上位資格との境目
+  // 費用の目安（講習機関の公表例。出典のある記事か案内へのリンクを必ず付ける。根拠のない金額は書かない）
+  fee?: { text: string; href: string; linkLabel: string };
   upgradeSlug?: string; // 上位の技能講習
   online: '学科のみ可の場合あり' | '不可（実技あり）' | '可の場合あり' | '不可';
   trades: string[]; // 関係が深い業種slug
@@ -28,6 +30,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第41号',
     hours: '学科4.5時間＋実技1.5時間（計6時間）',
+    fee: { text: 'テキスト代込み 約1万〜1.3万円（労働基準協会の公表例。職業訓練校は千円台の例も）', href: '/kiji/full-harness-hiyou/', linkLabel: '費用の内訳と安く受けるコツ' },
     who: '高さ2m以上で作業床を設けることが難しい場所で、フルハーネス型を使って作業する人',
     examples: ['鉄骨の建方', '足場のない屋根・外壁での作業', '開口部まわりの作業'],
     online: '学科のみ可の場合あり',

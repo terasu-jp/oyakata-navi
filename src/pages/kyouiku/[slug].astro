@@ -40,6 +40,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
     <tr><th>根拠</th><td>{c.basis}</td></tr>
     {c.hours && <tr><th>標準時間</th><td>{c.hours}</td></tr>}
     <tr><th>オンライン</th><td>{c.online}</td></tr>
+    {c.fee && <tr><th>費用の目安</th><td>{c.fee.text}<br /><a href={c.fee.href}>{c.fee.linkLabel}</a></td></tr>}
     <tr><th>現場での例</th><td>{c.examples.join('、')}</td></tr>
     {c.boundary && <tr><th>上位資格との境目</th><td>{c.boundary}</td></tr>}
   </table>
