@@ -45,7 +45,7 @@
   courses: [full-harness]
   priority: 2
   due: 2027-01-07
-  status: todo
+  status: review
 - slug: full-harness-yuukou-kigen
   keyword: フルハーネス特別教育 有効期限 再受講
   cluster: kyouiku
@@ -361,3 +361,11 @@
   due: 2027-02-03
   status: todo
   memo: 2026-12-21 週次で追加。建災防の日程は学科中心で実技が別日・別会場のことがある。実技まで受けて修了になる点、申込時に聞くこと。通達0902（eラーニング）には触れない（触れるなら review）
+- slug: marunoko-kyouiku
+  keyword: 丸のこ 特別教育 一人親方 必要
+  cluster: kyouiku
+  trades: [daiku]
+  priority: 3
+  due: 2027-02-12
+  status: todo
+  memo: 2026-12-22 リサーチで追加。丸のこ等取扱い作業従事者教育は法令の特別教育とは別の教育（位置づけは通達で要確認）。義務化の対象と混同しやすいので、違いを○×図で

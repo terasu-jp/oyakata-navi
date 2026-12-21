@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import { courses, bySlug } from '../../data/courses';
 import { tradeBySlug } from '../../data/trades';
-import { upcoming, SCHEDULE_FETCHED } from '../../data/schedules';
+import { upcoming, monthOf, SCHEDULE_FETCHED } from '../../data/schedules';
 import ScheduleTable from '../../components/ScheduleTable.astro';
+import MonthBars from '../../components/MonthBars.astro';
 import { SOURCES } from '../../site';
 import { courseIcon } from '../../data/icons';
 import Cta from '../../components/zukai/Cta.astro';
@@ -15,6 +16,13 @@ const c = bySlug[Astro.params.slug!];
 const upgrade = c.upgradeSlug ? bySlug[c.upgradeSlug] : null;
 const lower = courses.find((x) => x.upgradeSlug === c.slug);
 const sched = upcoming().filter((s) => s.course === c.slug);
+// 最初の開催月から最後の開催月まで（開催のない月も 0 で出す）
+const months: string[] = [];
+for (let m = sched.length ? monthOf(sched[0]) : ''; m && m <= monthOf(sched[sched.length - 1]); ) {
+  months.push(m);
+  const [y, n] = m.split('-').map(Number);
+  m = n === 12 ? `${y + 1}-01` : `${y}-${String(n + 1).padStart(2, '0')}`;
+}
 const isSp = c.type === '特別教育';
 const related = await relatedArticles({ courses: [c.slug], limit: 6 });
 const title = isSp ? `一人親方の${c.short}｜2027年義務化・対象・時間・受講先` : `${c.short}｜一人親方に必要な場合と受講先`;
@@ -58,6 +66,11 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
 
   <h2>全国の受講日程</h2>
   {sched.length ? <>
+    {months.length > 1 && <section class="card mgraph" aria-label="月別の開催数">
+      <h3 style="margin:0 0 4px">月別の開催数（全国）</h3>
+      <p class="note" style="margin:0 0 8px">下の数字は月。棒を押すとその月の日程が見られます。</p>
+      <MonthBars rows={sched} months={months} course={c.slug} />
+    </section>}
     <ScheduleTable rows={sched.slice(0, 30)} showCourse={false} />
     <p><a href={`/nittei/?c=${c.slug}`}>{c.short}の日程をすべて見る（{sched.length}件）</a></p>
     <p class="note">出典: 建災防「講習日程一覧」（{SCHEDULE_FETCHED}取得）</p>

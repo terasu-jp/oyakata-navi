@@ -1,0 +1,33 @@
+---
+// 月別の開催数の棒グラフ。course を渡すと、棒が日程ページ（その講習・その月）へのリンクになる。
+// 渡さないときはボタンになり、日程ページのスクリプトが絞り込みと数え直しに使う。
+import { monthOf, type Schedule } from '../data/schedules';
+interface Props { rows: Schedule[]; months: string[]; course?: string }
+const { rows, months, course } = Astro.props;
+const bars = months.map((m) => ({ m, n: rows.filter((r) => monthOf(r) === m).length }));
+const max = Math.max(1, ...bars.map((b) => b.n));
+const Tag = course ? 'a' : 'button';
+---
+<div class="mbars">
+  {bars.map(({ m, n }, i) => (
+    <Tag
+      class="mbar"
+      data-m={m}
+      aria-label={course ? `${+m.slice(5)}月の日程 ${n}件` : `${+m.slice(5)}月の日程`}
+      {...(course ? { href: `/nittei/?c=${course}&m=${m}` } : { type: 'button' })}
+    >
+      <span class="mbar-n">{n}</span>
+      <span class="mbar-b" style={`--r:${(n / max).toFixed(3)}`}></span>
+      <span class="mbar-l">{+m.slice(5)}{(i === 0 || m.endsWith('-01')) && <small>{m.slice(2, 4)}年</small>}</span>
+    </Tag>
+  ))}
+</div>
+<style>
+  .mbars{display:flex;gap:6px;align-items:flex-end;height:150px}
+  .mbar{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-decoration:none}
+  .mbar-b{display:block;height:calc((100% - 62px) * var(--r));width:100%;max-width:56px;flex:none;background:var(--brand);min-height:2px}
+  .mbar-n{line-height:22px;font-weight:900;font-size:14px}
+  .mbar-l{font-weight:700;font-size:13px;white-space:nowrap;margin-top:4px;border-top:3px solid var(--black);width:100%;text-align:center;padding-top:2px;height:34px;line-height:1.2;box-sizing:border-box}
+  .mbar-l small{display:block;font-size:10px;font-weight:400;letter-spacing:-.05em}
+  .mbar.on .mbar-b{background:var(--gold)}
+</style>
