@@ -45,6 +45,7 @@ export const schedules: Schedule[] = raw
 
 const todayJst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 export const sortKey = (s: Schedule) => s.start ?? `${s.month}-99`;
+export const monthOf = (s: Schedule) => (s.start ?? s.month ?? '').slice(0, 7);
 export const upcoming = () => {
   const t = todayJst();
   return schedules.filter((s) => (s.end ?? s.start ?? `${s.month}-31`) >= t).sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
