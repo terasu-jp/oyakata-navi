@@ -7,6 +7,9 @@ import { prefectures, regions } from '../data/providers';
 const rows = upcoming();
 const usedCourses = courses.filter((c) => rows.some((r) => r.course === c.slug));
 const months = [...new Set(rows.map((r) => (r.start ?? r.month ?? '').slice(0, 7)))].sort();
+// 月別の開催数（棒グラフ）。講習・地域で絞ると画面側で数え直す
+const monthCount = (m: string) => rows.filter((r) => (r.start ?? r.month ?? '').slice(0, 7) === m).length;
+const maxCount = Math.max(1, ...months.map(monthCount));
 ---
 <Base title="特別教育・技能講習の日程を全国から探す【一人親方向け】" description={`フルハーネス・足場・玉掛けなど、建設業の特別教育・技能講習の日程を全国47都道府県から横断で探せます。掲載${rows.length}件（${SCHEDULE_FETCHED}時点）。`} crumbs={[{ name: '講習日程を探す', href: '/nittei/' }]}>
   <h1>特別教育・技能講習の日程を全国から探す</h1>
@@ -17,13 +20,41 @@ const months = [...new Set(rows.map((r) => (r.start ?? r.month ?? '').slice(0, 7
     <label>月<br><select id="fm" style="font-size:16px;padding:6px"><option value="">すべて</option>{months.map((m) => <option value={m}>{m.slice(0, 4)}年{+m.slice(5)}月</option>)}</select></label>
     <span id="cnt" class="note"></span>
   </form>
+  <section class="card mgraph" aria-label="月別の開催数">
+    <h2 style="margin:0 0 4px;font-size:18px">月別の開催数 <span id="mgl" style="font-size:13px;color:var(--gold-l)">（全講習・全国）</span></h2>
+    <p class="note" style="margin:0 0 8px">下の数字は月。棒を押すとその月の日程だけ表示します。年度末に向けて日程の数が変わるので、早めに押さえておこう。</p>
+    <div class="mbars">
+      {months.map((m, i) => (
+        <button type="button" class="mbar" data-m={m} aria-label={`${+m.slice(5)}月の日程`}>
+          <span class="mbar-n">{monthCount(m)}</span>
+          <span class="mbar-b" style={`height:${Math.round((monthCount(m) / maxCount) * 100)}%`}></span>
+          <span class="mbar-l">{+m.slice(5)}{(i === 0 || m.endsWith('-01')) && <small>{m.slice(2, 4)}年</small>}</span>
+        </button>
+      ))}
+    </div>
+  </section>
+  <style>
+    .mbars{display:flex;gap:6px;align-items:flex-end;height:150px}
+    .mbar{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+    .mbar-b{display:block;width:100%;max-width:56px;background:var(--brand);min-height:2px}
+    .mbar-n{font-weight:900;font-size:14px}
+    .mbar-l{font-weight:700;font-size:13px;white-space:nowrap;margin-top:4px;border-top:3px solid var(--black);width:100%;text-align:center;padding-top:2px}
+    .mbar-l small{display:block;font-size:10px;font-weight:400;letter-spacing:-.05em}
+    .mbar.on .mbar-b{background:var(--gold)}
+  </style>
   <ScheduleTable rows={rows} filterable />
   <p class="note">出典: 建設業労働災害防止協会「講習日程一覧」（{SCHEDULE_FETCHED}取得）。表示している日程は主に学科の日程で、実技の日程は含まない場合があります。終了した日程は自動で非表示になります。</p>
   <script is:inline>
   (function(){
     var c=document.getElementById('fc'),p=document.getElementById('fp'),m=document.getElementById('fm'),n=document.getElementById('cnt');
     var q=new URLSearchParams(location.search); if(q.get('c'))c.value=q.get('c'); if(q.get('p'))p.value=q.get('p'); if(q.get('m'))m.value=q.get('m');
-    function run(){var k=0;document.querySelectorAll('table.sched tbody tr').forEach(function(r){var ok=(!c.value||r.dataset.course===c.value)&&(!p.value||r.dataset.pref===p.value)&&(!m.value||r.dataset.month===m.value);r.style.display=ok?'':'none';if(ok)k++;});n.textContent=k+'件';}
+    var bars=document.querySelectorAll('.mbar'),gl=document.getElementById('mgl');
+    function graph(){var cnt={},mx=1;document.querySelectorAll('table.sched tbody tr').forEach(function(r){if((!c.value||r.dataset.course===c.value)&&(!p.value||r.dataset.pref===p.value)){cnt[r.dataset.month]=(cnt[r.dataset.month]||0)+1;}});
+      bars.forEach(function(b){mx=Math.max(mx,cnt[b.dataset.m]||0)});
+      bars.forEach(function(b){var v=cnt[b.dataset.m]||0;b.querySelector('.mbar-n').textContent=v;b.querySelector('.mbar-b').style.height=Math.round(v/mx*100)+'%';b.classList.toggle('on',m.value===b.dataset.m);});
+      gl.textContent='（'+(c.value?c.options[c.selectedIndex].text:'全講習')+'・'+(p.value?p.options[p.selectedIndex].text:'全国')+'）';}
+    function run(){var k=0;document.querySelectorAll('table.sched tbody tr').forEach(function(r){var ok=(!c.value||r.dataset.course===c.value)&&(!p.value||r.dataset.pref===p.value)&&(!m.value||r.dataset.month===m.value);r.style.display=ok?'':'none';if(ok)k++;});n.textContent=k+'件';graph();}
+    bars.forEach(function(b){b.addEventListener('click',function(){m.value=(m.value===b.dataset.m)?'':b.dataset.m;run();});});
     [c,p,m].forEach(function(e){e.addEventListener('change',run)}); run();
   })();
   </script>

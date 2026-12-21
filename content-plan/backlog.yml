@@ -52,7 +52,7 @@
   courses: [full-harness]
   priority: 2
   due: 2027-01-09
-  status: todo
+  status: done
 - slug: ashiba-tokubetsu-hiyou-jikan
   keyword: 足場特別教育 費用 時間
   cluster: kyouiku
@@ -324,3 +324,40 @@
   due: 2027-02-15
   status: todo
   memo: 2026-12-20 リサーチで追加。建設労働者育成支援事業や職業訓練校の在職者訓練など安い・無料の講習が一人親方も受けられるかを、各窓口の公式案内で確認して書く
+- slug: dobelt-675m
+  keyword: 胴ベルト 6.75m 一人親方 使える
+  cluster: kyouiku
+  courses: [full-harness]
+  priority: 2
+  due: 2027-01-20
+  status: todo
+  memo: 2026-12-21 週次で追加。6.75m超はフルハーネス型が原則、胴ベルト型を使える場面、高さ別の○×図。厚労省リーフレット（2019年1月）と質疑応答集（令和5年12月）で確認して書く
+- slug: anzentai-kyuukikaku
+  keyword: 安全帯 旧規格 見分け方 使えない
+  cluster: kyouiku
+  courses: [full-harness]
+  priority: 3
+  due: 2027-02-01
+  status: todo
+  memo: 2026-12-21 週次で追加。旧規格の安全帯は2022年1月1日で経過措置終了。ラベル・製造年月での見分け方（秋田労働局の質問集2022年8月）。買い替えの判断を図で
+- slug: tokubetsu-kyouiku-jikan-ichiran
+  keyword: 特別教育 時間 一覧 建設
+  cluster: kyouiku
+  priority: 2
+  due: 2027-01-18
+  status: todo
+  memo: 2026-12-21 週次で追加。courses.ts の時間・根拠条文から建設でよく使う特別教育の時間を一覧表に。1日で終わるか2日かかるかを図で。日当の段取りの記事へつなぐ
+- slug: kensaibou-moushikomi
+  keyword: 建災防 講習 申し込み方法 一人親方
+  cluster: kyouiku
+  priority: 2
+  due: 2027-01-16
+  status: todo
+  memo: 2026-12-21 週次で追加。建災防の支部ごとの申込方法（電話・FAX・Web）、空きと料金は支部に電話、という実際の段取り。支部の公式案内を数県分確認して書く
+- slug: jitsugi-betsubi
+  keyword: 特別教育 実技 別日 学科のみ
+  cluster: kyouiku
+  priority: 3
+  due: 2027-02-03
+  status: todo
+  memo: 2026-12-21 週次で追加。建災防の日程は学科中心で実技が別日・別会場のことがある。実技まで受けて修了になる点、申込時に聞くこと。通達0902（eラーニング）には触れない（触れるなら review）
