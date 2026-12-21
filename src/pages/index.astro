@@ -60,4 +60,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_N
   <h2>都道府県から受講先を探す</h2>
   {regions.map((r) => <p><strong>{r}</strong>　{prefectures.filter((p) => p.region === r).map((p) => <a href={`/area/${p.slug}/`} style="margin-right:10px;white-space:nowrap">{p.name}</a>)}</p>)}
   <p class="note">講習日程は建災防の各支部が公開しているものを{SCHEDULE_FETCHED}に集めたものです。毎日更新します。</p>
+
+  <h2>関連サイト</h2>
+  <p><a href="https://crane.terasu.jpn.com/" target="_blank" rel="noopener">クレーンゲームみっけ｜全国のクレーンゲーム店・ゲームセンター検索</a><br><span class="note">近くのクレーンゲーム店を、地名・店名・現在地から探せる検索サイトです。（運営：株式会社TERASU）</span></p>
 </Base>
