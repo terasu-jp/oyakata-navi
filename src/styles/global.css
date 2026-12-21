@@ -107,3 +107,4 @@ figcaption { font-weight:800; margin-bottom:8px; font-size:16px; }
 .icon-grid .ic { font-size:34px; color:var(--brand); line-height:1.2; }
 .icon-grid small { font-weight:700; color:var(--sub); font-size:12px; }
 .z-cta.line { background:#06c755; } .z-cta.line .z-cta-icon { background:#fff; color:#06c755; }
+.kanren { list-style:none; padding:0; margin:0; } .kanren li { margin:0 0 12px; line-height:1.6; }
