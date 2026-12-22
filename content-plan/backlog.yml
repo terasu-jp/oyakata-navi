@@ -45,7 +45,7 @@
   courses: [full-harness]
   priority: 2
   due: 2027-01-07
-  status: review
+  status: done
 - slug: full-harness-yuukou-kigen
   keyword: フルハーネス特別教育 有効期限 再受講
   cluster: kyouiku
