@@ -38,6 +38,15 @@ const points = [
   ...(isSp ? ['会社員時代の修了証や免許があれば**省略できる科目あり**'] : []),
   sched.length ? `全国の日程を**${sched.length}件**掲載中（このページの下）` : '今は建災防の日程なし。**都道府県のページ**から受講先へ',
 ];
+// 概要の表。行の出し分けを表の中に直接書くと、Astro の出力で表の閉じ位置が崩れて後ろの見出しや日程が表に入り込むため、配列にしてから並べる
+const specs: { label: string; text: string; link?: { href: string; label: string } }[] = [
+  { label: '根拠', text: c.basis },
+  ...(c.hours ? [{ label: '標準時間', text: c.hours }] : []),
+  { label: 'オンライン', text: c.online },
+  ...(c.fee ? [{ label: '費用の目安', text: c.fee.text, link: { href: c.fee.href, label: c.fee.linkLabel } }] : []),
+  { label: '現場での例', text: c.examples.join('、') },
+  ...(c.boundary ? [{ label: '上位資格との境目', text: c.boundary }] : []),
+];
 const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
 ---
 <Base title={title} description={desc} crumbs={[{ name: '講習一覧', href: '/kyouiku/' }, { name: c.short, href: `/kyouiku/${c.slug}/` }]} jsonld={ld}>
@@ -45,12 +54,9 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
   <h1><span class={isSp ? 'badge' : 'badge skill'}>{c.type}</span>{c.name}</h1>
   <p><strong>{c.who}</strong>に必要な{c.type}です。{isSp ? '2027年4月1日から、労働者と同じ現場で作業する一人親方にも受講が義務付けられます。' : '一人親方本人にも以前から必要です。'}</p>
   <table>
-    <tr><th>根拠</th><td>{c.basis}</td></tr>
-    {c.hours && <tr><th>標準時間</th><td>{c.hours}</td></tr>}
-    <tr><th>オンライン</th><td>{c.online}</td></tr>
-    {c.fee && <tr><th>費用の目安</th><td>{c.fee.text}<br /><a href={c.fee.href}>{c.fee.linkLabel}</a></td></tr>}
-    <tr><th>現場での例</th><td>{c.examples.join('、')}</td></tr>
-    {c.boundary && <tr><th>上位資格との境目</th><td>{c.boundary}</td></tr>}
+    <tbody>
+      {specs.map((r) => <tr><th>{r.label}</th><td>{r.text}{r.link && <><br /><a href={r.link.href}>{r.link.label}</a></>}</td></tr>)}
+    </tbody>
   </table>
   <Ketsuron items={points} />
   {(upgrade || lower) && <p>関連: {upgrade && <a href={`/kyouiku/${upgrade.slug}/`}>{upgrade.short}</a>}{lower && <a href={`/kyouiku/${lower.slug}/`}>{lower.short}</a>}</p>}

@@ -33,6 +33,9 @@ th { background:#222; color:#fff; white-space:nowrap; }
 footer.site { border-top:6px solid transparent; border-image:var(--tora) 1; background:var(--black); font-size:13px; color:#bbb; }
 footer.site .in { max-width:920px; margin:0 auto; padding:20px 16px 90px; } footer.site a { color:#ddd; }
 .scroll { overflow-x:auto; }
+.sched .d span { display:inline-block; }
+.sched .d span, .sched .p, .sched .tel { white-space:nowrap; }
+@media (max-width:560px) { .sched { font-size:14px; } .sched .d span { display:block; } .sched th, .sched td { padding:8px 6px; } .sched th { white-space:normal; } .sched.c4 .p { display:none; } } /* 4列のときは地域を隠す（問い合わせ欄に県名が出る） */
 details { background:#fff; border:2px solid var(--black); padding:10px 14px; margin:8px 0; }
 summary { font-weight:800; cursor:pointer; }
 .kiji-list li { margin:6px 0; }

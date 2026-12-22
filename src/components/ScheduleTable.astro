@@ -6,17 +6,17 @@ interface Props { rows: Schedule[]; showCourse?: boolean; showPref?: boolean; fi
 const { rows, showCourse = true, showPref = true, filterable = false } = Astro.props;
 ---
 <div class="scroll">
-<table class="sched" data-filterable={filterable ? '1' : undefined}>
-  <thead><tr><th>日程</th>{showCourse && <th>講習</th>}{showPref && <th>地域</th>}<th>実施・問い合わせ</th></tr></thead>
+<table class:list={['sched', { c4: showCourse && showPref }]} data-filterable={filterable ? '1' : undefined}>
+  <thead><tr><th>日程</th>{showCourse && <th>講習</th>}{showPref && <th class="p">地域</th>}<th>実施・問い合わせ</th></tr></thead>
   <tbody>
     {rows.map((s) => (
       <tr data-end={s.end ?? s.start ?? `${s.month}-31`} data-course={s.course} data-pref={s.pref} data-month={(s.start ?? s.month ?? '').slice(0, 7)}>
-        <td style="white-space:nowrap">{dateLabel(s)}</td>
+        <td class="d">{dateLabel(s).split('〜').map((d, i) => <span>{i > 0 && '〜'}{d}</span>)}</td>
         {showCourse && <td><a href={`/kyouiku/${s.course}/`}>{bySlug[s.course]?.short ?? s.course}</a></td>}
-        {showPref && <td><a href={`/area/${s.pref}/`}>{s.prefName}</a></td>}
+        {showPref && <td class="p"><a href={`/area/${s.pref}/`}>{s.prefName}</a></td>}
         <td>
           {s.branchUrl ? <a href={s.branchUrl} rel="nofollow noopener" target="_blank">{s.provider}</a> : s.provider}
-          {s.tel && <> <a href={`tel:${s.tel}`}>{s.tel}</a></>}
+          {s.tel && <> <a class="tel" href={`tel:${s.tel}`}>{s.tel}</a></>}
           {s.note && <div class="note">{s.note}</div>}
         </td>
       </tr>
