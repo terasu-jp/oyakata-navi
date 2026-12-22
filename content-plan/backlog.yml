@@ -266,7 +266,8 @@
   cluster: motouke
   priority: 2
   due: 2027-01-10
-  status: todo
+  status: review
+  memo: 2026-12-23 作成。報告義務の説明を含むため review の別PR。公開したら saigai-houkoku-2027 と onaji-basho-towa から内部リンクを張る
 - slug: motouke-hairyo-gimu
   keyword: 注文者 配慮義務 一人親方 安衛法
   cluster: motouke
@@ -369,3 +370,10 @@
   due: 2027-02-12
   status: todo
   memo: 2026-12-22 リサーチで追加。丸のこ等取扱い作業従事者教育は法令の特別教育とは別の教育（位置づけは通達で要確認）。義務化の対象と混同しやすいので、違いを○×図で
+- slug: kega-motouke-rousai
+  keyword: 一人親方 現場でケガ 元請の労災 使える
+  cluster: keiei
+  priority: 2
+  due: 2027-01-22
+  status: todo
+  memo: 2026-12-23 リサーチで追加。災害報告が始まると「報告されたら元請の労災が出るのか」の疑問が出る。報告と補償は別、原則は特別加入、実態が労働者なら別扱い、を厚労省の特別加入の資料で確認して書く
