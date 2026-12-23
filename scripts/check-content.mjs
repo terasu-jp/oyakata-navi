@@ -89,6 +89,8 @@ if (fs.existsSync(DIST)) {
   const broken = new Map();
   for (const h of walk(DIST)) {
     const html = fs.readFileSync(h, 'utf8');
+    // 表の閉じ位置が崩れて、見出しや図が表の中に入っていないか（スマホで画面からはみ出す原因）
+    for (const [tbl] of html.matchAll(/<table[\s\S]*?<\/table>/g)) if (/<(section|h[1-6]|table)\b/.test(tbl.slice(6))) { err(path.relative(DIST, h), '表の中に見出しや図が入り込んでいます（</table> の位置が崩れている）'); break; }
     for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) if (!href.includes("${") && !pageExists(href)) broken.set(href, path.relative(DIST, h));
   }
   for (const [href, from] of broken) err(from, `リンク切れ: ${href}`);
