@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { courses } from '../data/courses';
 import { trades } from '../data/trades';
+import { courseIcon, tradeIcon } from '../data/icons';
 import { upcoming } from '../data/schedules';
 // 日程が1件でもある講習だけ「日程を見る」ボタンを出す（日程ページの絞り込みに無い講習は出さない）
 const rows = upcoming();
@@ -20,6 +21,13 @@ const tasks = [
   { id: 'sekimen', label: '古い建物（石綿を含む建材があるかもしれない）の解体・改修をする', yes: ['sekimen'] },
   { id: 'rope', label: 'ロープで体を支えて高所作業をする（ブランコ作業）', yes: ['rope'] },
 ];
+// 作業ごとの漢字アイコンと、関係が深い業種（業種を選ぶと「よくある作業」の印を付ける）
+const taskSlugs = (t: (typeof tasks)[number]) => t.yes ?? t.choice!.map(([, slug]) => slug);
+const tiles = tasks.map((t) => ({
+  ...t,
+  icon: courseIcon[taskSlugs(t)[0]] ?? '講',
+  trades: [...new Set(taskSlugs(t).flatMap((s) => courses.find((c) => c.slug === s)?.trades ?? []))],
+}));
 const ld = [{
   '@context': 'https://schema.org', '@type': 'WebApplication', name: '一人親方の特別教育 診断', applicationCategory: 'UtilityApplication', operatingSystem: 'Web', offers: { '@type': 'Offer', price: 0, priceCurrency: 'JPY' },
 }];
@@ -28,32 +36,39 @@ const ld = [{
   <h1>一人親方に必要な特別教育の診断</h1>
   <p>3つの質問に答えると、あなたが受けるべき特別教育・技能講習の一覧が出ます。入力した内容はどこにも送信されません。</p>
 
-  <form id="f" class="card">
-    <h3>質問1　あなたの業種は？</h3>
-    <select name="trade" style="font-size:16px;padding:8px;width:100%;max-width:320px">
-      <option value="">選んでください</option>
-      {trades.map((t) => <option value={t.slug}>{t.name}</option>)}
-      <option value="other">その他</option>
-    </select>
-
-    <h3>質問2　元請や他社の社員（労働者）と同じ現場で作業しますか？</h3>
-    <label><input type="radio" name="same" value="yes" checked /> はい（ほとんどの現場がこれに当たります）</label><br />
-    <label><input type="radio" name="same" value="no" /> いいえ（自分ひとり・一人親方同士だけの現場）</label>
-    <p class="note">別の階でも粉じん・溶剤の影響が届く、社員が休憩で一時的にいないだけ、なども「同じ現場」になりえます。<a href="/kiji/onaji-basho-towa/">「同じ場所」の線引きを図で見る</a></p>
-
-    <h3>質問3　する作業をすべて選んでください</h3>
-    {tasks.map((t) => (
-      <div style="margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fafbfc">
-        <label><input type="checkbox" name="task" value={t.id} /> {t.label}</label>
-        {t.choice && (
-          <div style="margin:4px 0 0 24px" class="note">
-            {t.choice.map(([lab, slug], i) => <label style="margin-right:12px"><input type="radio" name={`c_${t.id}`} value={slug} checked={i === 0} /> {lab}</label>)}
-          </div>
-        )}
+  <form id="f" class="sd">
+    <fieldset>
+      <legend><span class="sd-no">壱</span>あなたの業種は？</legend>
+      <div class="sd-trades">
+        {trades.map((t) => <label class="sd-tile sd-trade"><input type="radio" name="trade" value={t.slug} /><span class="sd-ic" aria-hidden="true">{tradeIcon[t.slug] ?? '職'}</span><span>{t.name}</span></label>)}
+        <label class="sd-tile sd-trade"><input type="radio" name="trade" value="other" /><span class="sd-ic" aria-hidden="true">他</span><span>その他</span></label>
       </div>
-    ))}
-    <p style="margin-top:16px"><label><input type="checkbox" name="past" /> 会社員時代に特別教育を受けた／関連する技能講習・免許を持っている</label></p>
-    <p><button class="btn" type="submit">結果を見る</button></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="sd-no">弐</span>元請や他社の社員（労働者）と同じ現場で作業する？</legend>
+      <div class="sd-two">
+        <label class="sd-tile"><input type="radio" name="same" value="yes" checked /><span class="sd-ic" aria-hidden="true">共</span><span>はい<small>ほとんどの現場がこれ</small></span></label>
+        <label class="sd-tile"><input type="radio" name="same" value="no" /><span class="sd-ic" aria-hidden="true">独</span><span>いいえ<small>自分ひとり・一人親方同士だけ</small></span></label>
+      </div>
+      <p class="note">別の階でも粉じん・溶剤の影響が届く、社員が休憩で一時的にいないだけ、なども「同じ現場」になりえます。<a href="/kiji/onaji-basho-towa/">「同じ場所」の線引きを図で見る</a></p>
+    </fieldset>
+
+    <fieldset>
+      <legend><span class="sd-no">参</span>する作業を全部押す</legend>
+      {tiles.map((t) => (
+        <div class="sd-task" data-trades={t.trades.join(' ')}>
+          <label class="sd-tile"><input type="checkbox" name="task" value={t.id} /><span class="sd-ic" aria-hidden="true">{t.icon}</span><span>{t.label}<small class="sd-often" hidden>この業種でよくある作業</small></span></label>
+          {t.choice && (
+            <div class="sd-choice">
+              {t.choice.map(([lab, slug], i) => <label><input type="radio" name={`c_${t.id}`} value={slug} checked={i === 0} /> {lab}</label>)}
+            </div>
+          )}
+        </div>
+      ))}
+      <label class="sd-tile sd-past"><input type="checkbox" name="past" /><span class="sd-ic" aria-hidden="true">証</span><span>会社員時代に特別教育を受けた<small>関連する技能講習・免許を持っている人も</small></span></label>
+    </fieldset>
+    <button class="btn sd-go" type="submit">結果を見る</button>
   </form>
 
   <div id="result"></div>
@@ -61,6 +76,13 @@ const ld = [{
   <script define:vars={{ data, tasks }}>
     const f = document.getElementById('f');
     const out = document.getElementById('result');
+    // 業種を選んだら、その業種でよくある作業に印を付ける（チェックは本人に任せる）
+    const markOften = () => {
+      const trade = new FormData(f).get('trade');
+      for (const el of f.querySelectorAll('.sd-task')) el.querySelector('.sd-often').hidden = !(trade && el.dataset.trades.split(' ').includes(trade));
+    };
+    f.addEventListener('change', (e) => { if (e.target.name === 'trade') markOften(); });
+    markOften(); // 戻るボタンで選択が残っている場合
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(f);
@@ -100,3 +122,30 @@ const ld = [{
     });
   </script>
 </Base>
+
+<style>
+  .sd fieldset { border:0; padding:0; margin:0 0 28px; min-width:0; }
+  .sd legend { display:flex; align-items:center; gap:10px; padding:0; margin-bottom:12px; font-weight:900; font-size:19px; line-height:1.5; }
+  .sd-no { flex:none; width:40px; height:40px; background:var(--brand); color:#fff; font-size:21px; display:flex; align-items:center; justify-content:center; }
+  .sd-tile { position:relative; display:flex; align-items:center; gap:12px; min-height:60px; padding:8px 44px 8px 10px; background:#fff; border:2px solid var(--black); font-weight:700; line-height:1.5; cursor:pointer; }
+  .sd-tile > input { position:absolute; opacity:0; width:1px; height:1px; }
+  .sd-tile small { display:block; font-size:13px; font-weight:700; color:var(--sub); }
+  .sd-tile small[hidden] { display:none; }
+  .sd-tile .sd-often { color:var(--brand); }
+  .sd-ic { flex:none; width:42px; height:42px; display:flex; align-items:center; justify-content:center; border:2px solid var(--black); color:var(--brand); background:#fff; font-size:23px; font-weight:900; }
+  .sd-tile:has(input:checked) { background:var(--black); color:#fff; border-color:var(--gold); box-shadow:4px 4px 0 var(--brand); }
+  .sd-tile:has(input:checked) .sd-ic { background:var(--gold); color:var(--black); border-color:var(--gold); }
+  .sd-tile:has(input:checked) small { color:var(--gold-l); }
+  .sd-tile:has(input:checked)::after { content:'済'; position:absolute; right:12px; color:var(--gold); font-weight:900; font-size:20px; }
+  .sd-tile:has(input:focus-visible) { outline:3px solid var(--brand); outline-offset:3px; }
+  .sd-trades { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; }
+  .sd-trade { padding-right:10px; }
+  .sd-trade:has(input:checked)::after { content:none; }
+  .sd-two { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+  .sd-task { margin-bottom:10px; }
+  .sd-choice { display:none; flex-wrap:wrap; gap:6px 18px; padding:10px 12px; background:#fff; border:2px solid var(--gold); border-top:0; font-weight:700; }
+  .sd-choice input { width:20px; height:20px; vertical-align:middle; accent-color:var(--brand); }
+  .sd-task:has(> .sd-tile input:checked) .sd-choice { display:flex; }
+  .sd-past { margin-top:20px; }
+  .sd-go { width:100%; font-size:20px; padding:16px; }
+</style>
