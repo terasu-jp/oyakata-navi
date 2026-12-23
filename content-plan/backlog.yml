@@ -266,8 +266,8 @@
   cluster: motouke
   priority: 2
   due: 2027-01-10
-  status: review
-  memo: 2026-12-23 作成。報告義務の説明を含むため review の別PR。公開したら saigai-houkoku-2027 と onaji-basho-towa から内部リンクを張る
+  status: done
+  memo: 2026-12-23 作成。報告義務の説明を含むため review の別PR。村山さん確認のうえ 2026-12-23 公開。関連記事2本からリンク済み
 - slug: motouke-hairyo-gimu
   keyword: 注文者 配慮義務 一人親方 安衛法
   cluster: motouke
