@@ -40,6 +40,8 @@ for (const f of files) {
   if (!/^[a-z0-9-]+\.mdx$/.test(f)) err(f, '記事は .mdx で書く（図解パーツを使うため）');
   if (!/^[a-z0-9-]+\.mdx?$/.test(f)) err(f, 'ファイル名は半角英小文字・数字・ハイフンのみ');
 
+  if (!fs.existsSync(path.join(ROOT, 'public/og', f.replace(/\.mdx?$/, '.jpg')))) warns.push(`${f}: 共有画像がありません（node scripts/og.mjs で作る）`);
+
   const kw = String(fm.keyword ?? '').trim();
   if (!kw) err(f, 'keyword がありません');
   else if (keywords.has(kw)) err(f, `keyword「${kw}」が ${keywords.get(kw)} と重複（共食い）`);

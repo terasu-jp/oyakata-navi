@@ -22,7 +22,7 @@
    - `src/content/kiji/<slug>.mdx` に書く（形式は既存記事に合わせる。frontmatter は `src/content.config.ts` のスキーマ）。
 5. **既存ページを1本改善**: 振り返りで順位が惜しいページ、古くなった記述、内部リンク不足、競合に負けている見出しなどから1つ。記事なら `updated` を今日にする。
 6. **新しいアイデアを1つ実行または提案**: ideas.md から、その日にできる小さな施策（構造化データの追加、内部リンクの改善、表や図解の追加、診断ツールの改良、表示速度など）を1つ実行する。大きいもの・お金や外部アカウントが絡むものは提案として ideas.md に残し、週次報告で村山さんに出す。
-7. `npx astro build && npm run check` を通す。NG はすべて直す。直せなければその記事は `draft: true` にして公開しない。
+7. `node scripts/og.mjs` で新しい記事の共有画像を作る（タイトルを変えた記事は slug を付けて作り直す）。`npx astro build && npm run check` を通す。NG はすべて直す。直せなければその記事は `draft: true` にして公開しない。
 8. backlog の status を更新（done / review）。`content-plan/log.md` の先頭に追記:
    `- YYYY-MM-DD 新規: <slug>（<keyword>） 改善: <対象> 施策: <実行したこと> 振り返り: <気づき>`
 9. コミットしてプッシュし、PR を作る。

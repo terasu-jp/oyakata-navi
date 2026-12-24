@@ -59,7 +59,7 @@
   courses: [ashiba]
   priority: 2
   due: 2027-01-11
-  status: todo
+  status: done
 - slug: ashiba-tokubetsu-online
   keyword: 足場特別教育 オンライン
   cluster: kyouiku
@@ -384,3 +384,12 @@
   due: 2027-02-20
   status: todo
   memo: 2026-12-24 リサーチで追加。通達（基発0526第1号 第2の4(3)）は未受講者への受講機会の提供が望ましいとしている。元請が社内の特別教育に一人親方を入れるときの段取り、修了証と記録の渡し方。通達の説明を含むので review
+- slug: ashiba-noru-dake
+  keyword: 足場 乗るだけ 特別教育 必要 塗装
+  cluster: kyouiku
+  courses: [ashiba, full-harness]
+  trades: [tosou]
+  priority: 3
+  due: 2027-02-08
+  status: todo
+  memo: 2026-12-25 リサーチで追加。足場の上で塗るだけなら足場特別教育の対象外、部材を外して戻すと対象。手すり先行工法等ガイドライン（mhlw 001250391.pdf）は、足場を使う作業の人にもフルハーネスの特別教育をするよう努めるとしている（条件は原文で要確認）。塗装の業種記事 tosou-hitsuyou-koushuu と分けて書けるか先に判断

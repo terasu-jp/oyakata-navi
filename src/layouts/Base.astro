@@ -7,8 +7,9 @@ interface Props {
   description?: string;
   crumbs?: Crumb[];
   jsonld?: object[];
+  ogImage?: string; // 共有画像のパス（scripts/og.mjs で作る）
 }
-const { title, description = SITE_DESC, crumbs = [], jsonld = [] } = Astro.props;
+const { title, description = SITE_DESC, crumbs = [], jsonld = [], ogImage = '/og/default.jpg' } = Astro.props;
 const fullTitle = title === SITE_NAME ? title : `${title}｜${SITE_NAME}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const breadcrumbLd = crumbs.length
@@ -38,7 +39,10 @@ const lds = [...jsonld, ...(breadcrumbLd ? [breadcrumbLd] : [])];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23111'/><text x='50' y='.8em' font-size='80' text-anchor='middle' fill='%23c9a227' font-weight='900'>親</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
