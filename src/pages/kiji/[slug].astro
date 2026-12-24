@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import RelatedArticles from '../../components/RelatedArticles.astro';
 import { render } from 'astro:content';
@@ -30,15 +31,17 @@ const courseCards = courseLinks.map((c) => {
   return { c, count: rows.length, next: first ? `${dateLabel(first)} ${first.prefName}` : '' };
 });
 const url = new URL(`/kiji/${a.id}/`, Astro.site).href;
+// 記事ごとの共有画像。まだ作っていない記事はサイト共通の画像を出す
+const ogImage = fs.existsSync(`public/og/${a.id}.jpg`) ? `/og/${a.id}.jpg` : undefined;
 const ld: object[] = [{
-  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description,
+  '@context': 'https://schema.org', '@type': 'Article', headline: d.title, description: d.description, ...(ogImage && { image: new URL(ogImage, Astro.site).href }),
   datePublished: d.published.toISOString().slice(0, 10), dateModified: d.updated.toISOString().slice(0, 10),
   mainEntityOfPage: url, author: { '@type': 'Organization', name: SITE_NAME, url: Astro.site?.href },
   publisher: { '@type': 'Organization', name: SITE_NAME },
 }];
 if (d.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
 ---
-<Base title={d.title} description={d.description} crumbs={[{ name: '解説記事', href: '/kiji/' }, { name: d.title, href: `/kiji/${a.id}/` }]} jsonld={ld}>
+<Base title={d.title} description={d.description} crumbs={[{ name: '解説記事', href: '/kiji/' }, { name: d.title, href: `/kiji/${a.id}/` }]} jsonld={ld} ogImage={ogImage}>
   <article class="kiji">
     <h1>{d.title}</h1>
     <p class="note">{cl.name}｜公開 {fmtDate(d.published)}{d.updated.getTime() !== d.published.getTime() && `｜更新 ${fmtDate(d.updated)}`}</p>
