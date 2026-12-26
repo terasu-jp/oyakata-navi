@@ -1,24 +1,30 @@
 ---
 // 受講にかかったお金を期間で割り、見積（安全衛生経費）に入れる目安を出す計算機。入力はこの端末の中だけで計算し、送信しない。
+// fee / feeNote で、記事の講習に合わせた受講料の初期値と、その出どころを渡せる。
+interface Props { fee?: number; feeNote?: string }
+const { fee = 10000, feeNote } = Astro.props;
 const fields = [
-  { k: 'fee', label: '受講料', unit: '円', value: 10000, step: 100, min: 0 },
+  { k: 'fee', label: '受講料', unit: '円', value: fee, step: 100, min: 0 },
   { k: 'text', label: 'テキスト代（別払いのとき）', unit: '円', value: 0, step: 100, min: 0 },
   { k: 'day', label: '休む1日分の稼ぎ', unit: '円', value: 20000, step: 1000, min: 0 },
   { k: 'days', label: '講習で休む日数', unit: '日', value: 1, step: 1, min: 0 },
   { k: 'years', label: '何年で割るか', unit: '年', value: 5, step: 1, min: 1 },
   { k: 'months', label: '今回の仕事の期間', unit: 'か月', value: 3, step: 1, min: 1 },
 ];
+const init = Object.fromEntries(fields.map((f) => [f.k, f.value]));
+const total = init.fee + init.text + init.day * init.days;
+const yen = (n: number) => `${Math.round(n).toLocaleString('ja-JP')}円`;
 ---
 <figure class="z-calc">
   <figcaption><span class="tag">銭</span>見積に入れる金額の計算機</figcaption>
-  <p class="note">最初の数字は入力の例で、相場ではありません。自分の金額に書き換えてください。</p>
+  <p class="note">最初の数字は入力の例で、相場ではありません。自分の金額に書き換えてください。{feeNote}</p>
   <div class="z-calc-in">
-    {fields.map((f) => <label><span>{f.label}</span><span class="z-calc-f"><input type="number" inputmode="numeric" data-k={f.k} value={f.value} min={f.min} step={f.step} />{f.unit}</span></label>)}
+    {fields.map((f) => <label><span>{f.label}</span><span class="z-calc-f"><input type="number" inputmode="numeric" data-k={f.k} value={f.value} min={f.min} step={f.step === 100 ? 'any' : f.step} />{f.unit}</span></label>)}
   </div>
   <div class="z-calc-out" aria-live="polite">
-    <p>かかるお金の合計 <strong data-o="total">30,000円</strong></p>
-    <p>1か月あたり <strong data-o="month">500円</strong></p>
-    <p class="big">今回の見積に入れる目安 <strong data-o="job">1,500円</strong></p>
+    <p>かかるお金の合計 <strong data-o="total">{yen(total)}</strong></p>
+    <p>1か月あたり <strong data-o="month">{yen(total / (init.years * 12))}</strong></p>
+    <p class="big">今回の見積に入れる目安 <strong data-o="job">{yen((total * init.months) / (init.years * 12))}</strong></p>
   </div>
   <p class="note">合計 ÷（年数×12か月）× 仕事の期間。1円未満は四捨五入。何年で割るかの決まりはないので、元請と話して決めてください。</p>
 </figure>

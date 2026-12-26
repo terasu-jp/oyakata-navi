@@ -287,7 +287,7 @@
   cluster: kyouiku
   priority: 2
   due: 2027-01-12
-  status: todo
+  status: review
   memo: 2026-12-18 通達本文を確認済み（基安計発0902第1号 令和8年9月2日、https://www.mhlw.go.jp/content/11300000/001752584.pdf）。特別教育の実技は講師と同一場所で対面が要件、旧特別教育通達（令和2年3月26日）は廃止。通達の変更なので status は review で出す
 - slug: dokuritsu-mae-mijukou
   keyword: 足場 フルハーネス 特別教育 受けてない 独立前 一人親方
@@ -400,3 +400,11 @@
   due: 2027-02-15
   status: todo
   memo: 2026-12-26 リサーチで追加。富山労働局の資料では個人事業者の家族従事者は「作業従事者」に含まれるが、受講義務の「作業従事役員等」の定義に家族従事者は出てこない。雇って賃金を払っているか・役員か・手伝いかで分けて整理する。制度の解釈なので review で出す
+- slug: teiatsu-jitsugi-7jikan
+  keyword: 低圧電気 特別教育 実技 7時間 どこで
+  cluster: kyouiku
+  courses: [teiatsu]
+  priority: 2
+  due: 2027-01-24
+  status: todo
+  memo: 2026-12-27 リサーチで追加。会場の講習でも学科だけで、実技7時間は事業所で済ませる方式の講習機関がある（中小建設業特別教育協会のFAQ faq05.html）。申込者本人の押印は不可とされ、一人親方は詰まりやすい。実技7時間まで会場で受けられる機関を公式案内で集めて表にする
