@@ -17,7 +17,7 @@ export interface Course {
   // 費用の目安（講習機関の公表例。出典のある記事か案内へのリンクを必ず付ける。根拠のない金額は書かない）
   fee?: { text: string; href: string; linkLabel: string };
   upgradeSlug?: string; // 上位の技能講習
-  online: '学科のみ可の場合あり' | '不可（実技あり）' | '可の場合あり' | '不可';
+  online: '学科のみ可の場合あり' | '可の場合あり' | '不可'; // 特別教育の実技は対面のみ（基安計発0902第1号）
   trades: string[]; // 関係が深い業種slug
   faq: { q: string; a: string }[];
 }
@@ -86,7 +86,7 @@ export const courses: Course[] = [
     examples: ['バケット車での電気・設備工事', '天井の高い倉庫での内装工事'],
     boundary: '作業床の高さ10m以上は「高所作業車運転技能講習」が必要です（以前から一人親方本人にも必要）。',
     upgradeSlug: 'kousho-ginou',
-    online: '不可（実技あり）',
+    online: '学科のみ可の場合あり',
     trades: ['denki', 'setsubi', 'naisou', 'tosou'],
     faq: [],
   },
@@ -101,7 +101,7 @@ export const courses: Course[] = [
     examples: ['外構工事の掘削', '設備配管の溝掘り', '解体現場の積込み'],
     boundary: '機体重量3t以上は「車両系建設機械（整地・運搬・積込み用及び掘削用）運転技能講習」が必要です。',
     upgradeSlug: 'kenki-ginou',
-    online: '不可（実技あり）',
+    online: '学科のみ可の場合あり',
     trades: ['setsubi', 'kaitai', 'gaikou'],
     faq: [],
   },
@@ -116,7 +116,7 @@ export const courses: Course[] = [
     examples: ['ユニック車での資材の吊り込み補助', '小型クレーンでの荷下ろし'],
     boundary: 'つり上げ荷重1t以上は「玉掛け技能講習」が必要です。',
     upgradeSlug: 'tamakake-ginou',
-    online: '不可（実技あり）',
+    online: '学科のみ可の場合あり',
     trades: ['tobi', 'daiku', 'setsubi', 'yane', 'gaikou'],
     faq: [],
   },
@@ -131,7 +131,7 @@ export const courses: Course[] = [
     examples: ['小型の積載形クレーンでの資材の上げ下ろし'],
     boundary: '1t以上5t未満は「小型移動式クレーン運転技能講習」、5t以上は免許が必要です。',
     upgradeSlug: 'crane-ginou',
-    online: '不可（実技あり）',
+    online: '学科のみ可の場合あり',
     trades: ['tobi', 'setsubi', 'gaikou'],
     faq: [],
   },
@@ -144,7 +144,7 @@ export const courses: Course[] = [
     hours: '学科4時間＋実技2時間',
     who: 'ディスクグラインダー等の砥石の取替え・試運転をする人',
     examples: ['グラインダーでの鉄筋・金物の切断', 'サンダーの砥石交換'],
-    online: '不可（実技あり）',
+    online: '学科のみ可の場合あり',
     trades: ['setsubi', 'tobi', 'naisou', 'kaitai', 'daiku', 'denki'],
     faq: [
       { q: '砥石を替えない人も必要ですか？', a: '対象は砥石の取替えと取替え時の試運転です。ただし現場では誰が交換するか決まっていないことが多く、グラインダーを使う人は受講しておくのが無難です。' },
@@ -159,7 +159,7 @@ export const courses: Course[] = [
     hours: '学科11時間＋実技10時間',
     who: 'アーク溶接機を使って金属の溶接・溶断をする人',
     examples: ['鉄骨・金物の溶接', '配管の溶接', '解体時の溶断'],
-    online: '不可（実技あり）',
+    online: '学科のみ可の場合あり',
     trades: ['tobi', 'setsubi', 'kaitai'],
     faq: [],
   },
@@ -185,7 +185,7 @@ export const courses: Course[] = [
     hours: '学科4時間＋実技3時間',
     who: '高さ2m以上でロープで体を保持して作業する人（ブランコ作業など）',
     examples: ['外壁の点検・補修', 'のり面での作業'],
-    online: '不可（実技あり）',
+    online: '学科のみ可の場合あり',
     trades: ['tosou', 'gaikou'],
     faq: [],
   },
