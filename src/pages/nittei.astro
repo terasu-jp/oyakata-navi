@@ -4,10 +4,16 @@ import ScheduleTable from '../components/ScheduleTable.astro';
 import MonthBars from '../components/MonthBars.astro';
 import { upcoming, monthOf, SCHEDULE_FETCHED } from '../data/schedules';
 import { courses, bySlug } from '../data/courses';
-import { prefectures, regions } from '../data/providers';
+import { prefectures, regions, providers } from '../data/providers';
+import { neighbors } from '../data/neighbors';
 const rows = upcoming();
 const usedCourses = courses.filter((c) => rows.some((r) => r.course === c.slug));
 const months = [...new Set(rows.map(monthOf))].sort();
+// 日程0件の県を選んだときの案内（支部の電話と、となりの県）
+const prefInfo = Object.fromEntries(prefectures.map((p) => {
+  const b = providers.find((x) => x.pref === p.slug && x.source === 'kensaibou');
+  return [p.slug, { tel: b?.tel ?? '', url: b?.url ?? '', near: neighbors[p.slug] }];
+}));
 ---
 <Base title="特別教育・技能講習の日程を全国から探す【一人親方向け】" description={`フルハーネス・足場・玉掛けなど、建設業の特別教育・技能講習の日程を全国47都道府県から横断で探せます。掲載${rows.length}件（${SCHEDULE_FETCHED}時点）。`} crumbs={[{ name: '講習日程を探す', href: '/nittei/' }]}>
   <h1>特別教育・技能講習の日程を全国から探す</h1>
@@ -23,9 +29,23 @@ const months = [...new Set(rows.map(monthOf))].sort();
     <p class="note" style="margin:0 0 8px">下の数字は月。棒を押すとその月の日程だけ表示します。年度末に向けて日程の数が変わるので、早めに押さえておこう。</p>
     <MonthBars rows={rows} months={months} />
   </section>
-  <ScheduleTable rows={rows} filterable />
+  <section id="zero" class="card zero" aria-live="polite" hidden>
+    <h2 id="z-t"></h2>
+    <p id="z-m" hidden><button type="button" id="z-mb" class="zbtn"></button></p>
+    <div id="z-n" hidden>
+      <p class="zl">近くの県なら、日程が出ています</p>
+      <div id="z-nl" class="zlist"></div>
+      <p class="note">県外の人も受けられるかは、申し込む前に電話で確認しよう。</p>
+    </div>
+    <div id="z-b" hidden>
+      <p class="zl">支部に「これから決まる日程はありますか」と聞く</p>
+      <p><a id="z-tel" class="zbtn"></a> <a id="z-url" rel="nofollow noopener" target="_blank">支部のサイトを見る</a></p>
+    </div>
+    <p>学科だけの講習なら、オンラインで済むものもあります。<a href="/kiji/tokubetsu-kyouiku-elearning-jitsugi/">オンラインで終わる講習・終わらない講習</a></p>
+  </section>
+  <div id="tbl"><ScheduleTable rows={rows} filterable /></div>
   <p class="note">出典: 建設業労働災害防止協会「講習日程一覧」（{SCHEDULE_FETCHED}取得）。表示している日程は主に学科の日程で、実技の日程は含まない場合があります。終了した日程は自動で非表示になります。</p>
-  <script is:inline>
+  <script is:inline define:vars={{ prefInfo }}>
   (function(){
     var c=document.getElementById('fc'),p=document.getElementById('fp'),m=document.getElementById('fm'),n=document.getElementById('cnt');
     var q=new URLSearchParams(location.search); if(q.get('c'))c.value=q.get('c'); if(q.get('p'))p.value=q.get('p'); if(q.get('m'))m.value=q.get('m');
@@ -34,9 +54,29 @@ const months = [...new Set(rows.map(monthOf))].sort();
       bars.forEach(function(b){mx=Math.max(mx,cnt[b.dataset.m]||0)});
       bars.forEach(function(b){var v=cnt[b.dataset.m]||0;b.querySelector('.mbar-n').textContent=v;b.querySelector('.mbar-b').style.setProperty('--r',v/mx);b.classList.toggle('on',m.value===b.dataset.m);});
       gl.textContent='（'+(c.value?c.options[c.selectedIndex].text:'全講習')+'・'+(p.value?p.options[p.selectedIndex].text:'全国')+'）';}
-    function run(){var k=0;document.querySelectorAll('table.sched tbody tr').forEach(function(r){var ok=(!c.value||r.dataset.course===c.value)&&(!p.value||r.dataset.pref===p.value)&&(!m.value||r.dataset.month===m.value);r.style.display=ok?'':'none';if(ok)k++;});n.textContent=k+'件';graph();}
+    var $=function(i){return document.getElementById(i)};
+    function count(pref,month){var k=0;document.querySelectorAll('table.sched tbody tr').forEach(function(r){if((!c.value||r.dataset.course===c.value)&&(!pref||r.dataset.pref===pref)&&(!month||r.dataset.month===month))k++;});return k;}
+    function nameOf(s){var o=p.querySelector('option[value="'+s+'"]');return o?o.text:s;}
+    // 0件のとき: 月をはずす → となりの県 → 支部に電話、の順に次の手を出す
+    function zero(k){
+      $('zero').hidden=k>0; $('tbl').hidden=k===0; if(k>0)return;
+      $('z-t').textContent=(p.value?nameOf(p.value):'全国')+(m.value?'の'+m.options[m.selectedIndex].text:'')+'は、'+(c.value?c.options[c.selectedIndex].text+'の':'')+'日程がまだ出ていません';
+      var other=m.value?count(p.value,''):0; $('z-m').hidden=!other; $('z-mb').textContent='ほかの月の日程を見る（'+other+'件）';
+      var i=prefInfo[p.value],near=(i?i.near:[]).map(function(s){return [s,count(s,m.value)]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]});
+      $('z-n').hidden=!near.length; $('z-nl').textContent='';
+      near.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='zbtn';b.textContent=nameOf(x[0])+'（'+x[1]+'件）';b.addEventListener('click',function(){p.value=x[0];run();});$('z-nl').appendChild(b);});
+      $('z-b').hidden=!(i&&i.tel); if(i&&i.tel){$('z-tel').href='tel:'+i.tel;$('z-tel').textContent='建災防 '+nameOf(p.value)+'支部 '+i.tel;$('z-url').hidden=!i.url;if(i.url)$('z-url').href=i.url;}
+    }
+    $('z-mb').addEventListener('click',function(){m.value='';run();});
+    function run(){var k=0;document.querySelectorAll('table.sched tbody tr').forEach(function(r){var ok=(!c.value||r.dataset.course===c.value)&&(!p.value||r.dataset.pref===p.value)&&(!m.value||r.dataset.month===m.value);r.style.display=ok?'':'none';if(ok)k++;});n.textContent=k+'件';graph();zero(k);}
     bars.forEach(function(b){b.addEventListener('click',function(){m.value=(m.value===b.dataset.m)?'':b.dataset.m;run();});});
     [c,p,m].forEach(function(e){e.addEventListener('change',run)}); run();
   })();
   </script>
 </Base>
+<style is:global>
+  .zero h2{margin:0 0 10px;font-size:18px}
+  .zero .zl{margin:14px 0 6px;font-weight:900}
+  .zlist{display:flex;flex-wrap:wrap;gap:8px}
+  .zbtn{display:inline-block;background:var(--black);color:var(--gold-l);border:2px solid var(--gold);padding:10px 14px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}
+</style>
