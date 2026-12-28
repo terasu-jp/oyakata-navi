@@ -66,8 +66,8 @@
   courses: [ashiba]
   priority: 2
   due: 2027-01-13
-  status: review
-  memo: 2026-12-28 作成。eラーニング通達（基安計発0902第1号）を扱うため review の別PR。公開後に ashiba-tokubetsu-hiyou-jikan・3gatsu-kakekomi・tokubetsu-kyouiku-elearning-jitsugi からリンクする
+  status: done
+  memo: 2026-12-28 作成。eラーニング通達（基安計発0902第1号）を扱うため review の別PR。村山さん確認のうえ同日公開。関連記事3本からリンク済み
 - slug: teiatsu-denki-hiyou
   keyword: 低圧電気特別教育 費用 何日
   cluster: kyouiku
