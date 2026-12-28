@@ -11,6 +11,7 @@ export interface Course {
   type: CourseType;
   basis: string;
   hours?: string;
+  days?: string; // 会場で実技まで受けたときの日数の目安（講習機関の公表例。出典は /kiji/tokubetsu-kyouiku-jikan-ichiran/）
   who: string; // 必要になる作業
   examples: string[]; // 現場での具体例
   boundary?: string; // 上位資格との境目
@@ -30,6 +31,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第41号',
     hours: '学科4.5時間＋実技1.5時間（計6時間）',
+    days: '1日',
     fee: { text: 'テキスト代込み 約1万〜1.3万円（労働基準協会の公表例。職業訓練校は千円台の例も）', href: '/kiji/full-harness-hiyou/', linkLabel: '費用の内訳と安く受けるコツ' },
     who: '高さ2m以上で作業床を設けることが難しい場所で、フルハーネス型を使って作業する人',
     examples: ['鉄骨の建方', '足場のない屋根・外壁での作業', '開口部まわりの作業'],
@@ -47,6 +49,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第39号',
     hours: '学科6時間',
+    days: '1日',
     fee: { text: 'テキスト代込み 約1万〜1.5万円（会員でない人の公表例。会員は約8,100円からの例も）', href: '/kiji/ashiba-tokubetsu-hiyou-jikan/', linkLabel: '8つの講習機関の受講料と1日の流れ' },
     who: '足場の組立て・解体・変更の作業をする人（地上での補助作業を除く）',
     examples: ['くさび緊結式足場の組立て', '一側足場の盛り替え', '解体工事前の足場設置'],
@@ -67,6 +70,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第4号',
     hours: '学科7時間＋実技7時間（開閉器の操作のみは実技1時間）',
+    days: '2日',
     who: '600V以下の充電電路の敷設・修理や、充電部分が露出した開閉器の操作をする人',
     examples: ['分電盤まわりの作業', '仮設電源の接続', '照明・コンセントの改修'],
     online: '学科のみ可の場合あり',
@@ -82,6 +86,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第10号の5',
     hours: '学科6時間＋実技3時間',
+    days: '1日',
     who: '作業床の高さが10m未満の高所作業車を運転する人',
     examples: ['バケット車での電気・設備工事', '天井の高い倉庫での内装工事'],
     boundary: '作業床の高さ10m以上は「高所作業車運転技能講習」が必要です（以前から一人親方本人にも必要）。',
@@ -97,6 +102,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第9号',
     hours: '学科7時間＋実技6時間',
+    days: '2日',
     who: '機体重量3t未満のミニユンボ・ミニショベル等を運転する人',
     examples: ['外構工事の掘削', '設備配管の溝掘り', '解体現場の積込み'],
     boundary: '機体重量3t以上は「車両系建設機械（整地・運搬・積込み用及び掘削用）運転技能講習」が必要です。',
@@ -112,6 +118,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第19号',
     hours: '学科5時間＋実技4時間',
+    days: '2日',
     who: 'つり上げ荷重1t未満のクレーン等で、荷を掛け外しする人',
     examples: ['ユニック車での資材の吊り込み補助', '小型クレーンでの荷下ろし'],
     boundary: 'つり上げ荷重1t以上は「玉掛け技能講習」が必要です。',
@@ -127,6 +134,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第16号',
     hours: '学科9時間＋実技4時間',
+    days: '2日',
     who: 'つり上げ荷重1t未満の移動式クレーンを運転する人',
     examples: ['小型の積載形クレーンでの資材の上げ下ろし'],
     boundary: '1t以上5t未満は「小型移動式クレーン運転技能講習」、5t以上は免許が必要です。',
@@ -142,6 +150,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第1号',
     hours: '学科4時間＋実技2時間',
+    days: '1日',
     who: 'ディスクグラインダー等の砥石の取替え・試運転をする人',
     examples: ['グラインダーでの鉄筋・金物の切断', 'サンダーの砥石交換'],
     online: '学科のみ可の場合あり',
@@ -157,6 +166,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第3号',
     hours: '学科11時間＋実技10時間',
+    days: '3日',
     who: 'アーク溶接機を使って金属の溶接・溶断をする人',
     examples: ['鉄骨・金物の溶接', '配管の溶接', '解体時の溶断'],
     online: '学科のみ可の場合あり',
@@ -170,6 +180,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第37号／石綿障害予防規則',
     hours: '学科4.5時間',
+    days: '1日',
     who: '石綿（アスベスト）を含む建材がある建物の解体・改修の作業をする人',
     examples: ['古い建物の内装解体', 'スレート屋根の撤去', '設備更新での天井ボード撤去'],
     online: '可の場合あり',
@@ -183,6 +194,7 @@ export const courses: Course[] = [
     type: '特別教育',
     basis: '労働安全衛生規則 第36条第40号',
     hours: '学科4時間＋実技3時間',
+    days: '1日',
     who: '高さ2m以上でロープで体を保持して作業する人（ブランコ作業など）',
     examples: ['外壁の点検・補修', 'のり面での作業'],
     online: '学科のみ可の場合あり',
@@ -254,4 +266,10 @@ export const courses: Course[] = [
 
 export const bySlug = Object.fromEntries(courses.map((c) => [c.slug, c]));
 export const specialCourses = courses.filter((c) => c.type === '特別教育');
+// hours の文字列から学科・実技の時間を取り出す（かっこ内の短縮時間は使わない）
+export const hoursOf = (c: Course) => {
+  const pick = (k: string) => Number(c.hours?.match(new RegExp(`${k}([\\d.]+)時間`))?.[1] ?? 0);
+  const gakka = pick('学科'), jitsugi = pick('実技');
+  return { gakka, jitsugi, total: gakka + jitsugi };
+};
 export const skillCourses = courses.filter((c) => c.type === '技能講習');

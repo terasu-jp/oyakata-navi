@@ -42,6 +42,7 @@ const points = [
 const specs: { label: string; text: string; link?: { href: string; label: string } }[] = [
   { label: '根拠', text: c.basis },
   ...(c.hours ? [{ label: '標準時間', text: c.hours }] : []),
+  ...(c.days ? [{ label: '日数の目安', text: `会場で${c.days}（講習機関の公表例）`, link: { href: '/kiji/tokubetsu-kyouiku-jikan-ichiran/', label: 'ほかの講習の時間・日数と比べる' } }] : []),
   { label: 'オンライン', text: c.online },
   ...(c.fee ? [{ label: '費用の目安', text: c.fee.text, link: { href: c.fee.href, label: c.fee.linkLabel } }] : []),
   { label: '現場での例', text: c.examples.join('、') },

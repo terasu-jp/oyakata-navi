@@ -1,0 +1,38 @@
+---
+// 特別教育の時間（学科＋実技）を短い順に並べた横棒グラフ。数字は courses.ts から出す。
+import { specialCourses, hoursOf } from '../../data/courses';
+interface Props { title?: string }
+const { title } = Astro.props;
+const rows = specialCourses.map((c) => ({ c, ...hoursOf(c) })).sort((a, b) => a.total - b.total);
+const max = Math.max(...rows.map((r) => r.total));
+---
+<figure class="jb">
+  {title && <figcaption>{title}</figcaption>}
+  <p class="jb-key"><span class="g"></span>学科　<span class="j"></span>実技　<small>右は会場で受けたときの日数の目安</small></p>
+  <ul>
+    {rows.map(({ c, gakka, jitsugi, total }) => (
+      <li>
+        <a href={`/kyouiku/${c.slug}/`}>{c.short.replace('特別教育', '')}</a>
+        <span class="jb-t"><b>{total}</b>時間{c.days && <em>{c.days}</em>}</span>
+        <span class="jb-b" role="img" aria-label={`学科${gakka}時間${jitsugi ? `、実技${jitsugi}時間` : '、実技なし'}`}>
+          <span class="g" style={`width:${((gakka / max) * 100).toFixed(1)}%`}></span>
+          {jitsugi > 0 && <span class="j" style={`width:${((jitsugi / max) * 100).toFixed(1)}%`}></span>}
+        </span>
+      </li>
+    ))}
+  </ul>
+</figure>
+<style>
+  .jb{background:#fff;border:2px solid var(--black);padding:12px 14px}
+  .jb-key{font-size:14px;font-weight:700;margin:0 0 8px}
+  .jb-key span{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-right:4px}
+  .jb-key small{font-weight:400;color:var(--sub);display:inline-block}
+  .jb .g{background:var(--black)} .jb .j{background:var(--brand)}
+  .jb ul{list-style:none;margin:0;padding:0}
+  .jb li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);line-height:1.5}
+  .jb li a{font-weight:900}
+  .jb-t{font-size:14px;white-space:nowrap} .jb-t b{font-size:20px;font-weight:900}
+  .jb-t em{font-style:normal;font-weight:900;background:var(--black);color:var(--gold);padding:1px 8px;margin-left:8px}
+  .jb-b{grid-column:1/-1;display:flex;gap:2px;height:14px}
+  .jb-b span{display:block;height:100%}
+</style>

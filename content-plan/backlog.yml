@@ -347,8 +347,8 @@
   cluster: kyouiku
   priority: 2
   due: 2027-01-13
-  status: todo
-  memo: 2026-12-21 週次で追加。courses.ts の時間・根拠条文から建設でよく使う特別教育の時間を一覧表に。1日で終わるか2日かかるかを図で。日当の段取りの記事へつなぐ
+  status: done
+  memo: 2026-12-29 公開。時間は規程2本で確認、日数は講習機関の公表例。courses.ts に days を追加
 - slug: kensaibou-moushikomi
   keyword: 建災防 講習 申し込み方法 一人親方
   cluster: kyouiku

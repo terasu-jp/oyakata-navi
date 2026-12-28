@@ -6,6 +6,7 @@ import { specialCourses, bySlug } from '../../../data/courses';
 import { upcoming, dateLabel, SCHEDULE_FETCHED } from '../../../data/schedules';
 import { courseIcon } from '../../../data/icons';
 import { comboPaths } from '../../../data/combos';
+import { neighbors } from '../../../data/neighbors';
 export function getStaticPaths() { return prefectures.map((p) => ({ params: { pref: p.slug } })); }
 const p = prefBySlug[Astro.params.pref!];
 const list = providersByPref(p.slug);
@@ -21,6 +22,17 @@ const nextByCourse = [...new Set(sched.map((s) => s.course))]
   })
   .filter((x) => x.c)
   .sort((a, b) => (a.first.start ?? `${a.first.month}-99`).localeCompare(b.first.start ?? `${b.first.month}-99`));
+// 需要の多い講習がこの県で0件のとき、日程が出ている近くの県を案内する
+const zeroNear = ['full-harness', 'ashiba']
+  .filter((slug) => !sched.some((s) => s.course === slug))
+  .map((slug) => ({
+    c: bySlug[slug],
+    near: neighbors[p.slug]
+      .map((n) => ({ p: prefBySlug[n], count: upcoming().filter((s) => s.pref === n && s.course === slug).length }))
+      .filter((x) => x.count > 0)
+      .sort((a, b) => b.count - a.count),
+  }));
+const branch = list.find((x) => x.source === 'kensaibou');
 const used = [...new Set(list.map((x) => x.source))];
 ---
 <Base title={`${p.name}の特別教育・技能講習 日程と受講先【一人親方向け】`} description={`${p.name}で一人親方が特別教育・技能講習を受けられる講習機関${list.length}件${sched.length ? `と、近日の日程${sched.length}件` : ''}を掲載。2027年4月の義務化に向けて受講先を探せます。`} crumbs={[{ name: '受講先を探す', href: '/area/' }, { name: p.name, href: `/area/${p.slug}/` }]}>
@@ -37,6 +49,18 @@ const used = [...new Set(list.map((x) => x.source))];
       </a>
     ))}
   </>}
+  {zeroNear.length > 0 && <>
+    <h2>{p.name}に日程がない講習は、近くの県で探す</h2>
+    {zeroNear.map(({ c, near }) => (
+      <div class="card">
+        <p style="margin:0 0 8px;font-weight:900">{c.short}</p>
+        {near.length > 0
+          ? <div class="near">{near.map((x) => <a href={`/nittei/?c=${c.slug}&p=${x.p.slug}`}>{x.p.name}（{x.count}件）</a>)}</div>
+          : <p style="margin:0">近くの県にも日程が出ていません。<a href={`/nittei/?c=${c.slug}`}>全国の日程を見る</a></p>}
+      </div>
+    ))}
+    <p class="note">県外の人も受けられるかは、申し込む前に電話で確認しよう。{branch?.tel && <>これから決まる日程は、建災防 {p.name}支部（<a href={`tel:${branch.tel}`}>{branch.tel}</a>）へ。</>}</p>
+  </>}
   <h2 id="nittei">近日の日程</h2>
   {sched.length ? <ScheduleTable rows={sched} showPref={false} /> : <p class="card">いま公開されている日程はありません。下の講習機関に直接問い合わせてください。</p>}
   {sched.length > 0 && <p class="note">出典: 建災防「講習日程一覧」（{SCHEDULE_FETCHED}取得）</p>}
@@ -50,3 +74,7 @@ const used = [...new Set(list.map((x) => x.source))];
   <h2>講習の内容を確認する</h2>
   <div class="grid">{specialCourses.map((c) => <a class="card" href={`/kyouiku/${c.slug}/`}>{c.short}</a>)}</div>
 </Base>
+<style>
+  .near{display:flex;flex-wrap:wrap;gap:8px}
+  .near a{background:var(--black);color:var(--gold-l);border:2px solid var(--gold);padding:8px 14px;font-weight:900;text-decoration:none}
+</style>

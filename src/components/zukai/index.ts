@@ -7,5 +7,6 @@ import Check from './Check.astro';
 import Point from './Point.astro';
 import Cta from './Cta.astro';
 import HiyouCalc from './HiyouCalc.astro';
-export const zukai = { Ketsuron, Steps, Flow, MaruBatsu, Check, Point, Cta, HiyouCalc };
+import JikanBars from './JikanBars.astro';
+export const zukai = { Ketsuron, Steps, Flow, MaruBatsu, Check, Point, Cta, HiyouCalc, JikanBars };
 export const ZUKAI_NAMES = Object.keys(zukai);
