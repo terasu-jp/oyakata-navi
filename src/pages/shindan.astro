@@ -1,12 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { courses } from '../data/courses';
+import { courses, hoursOf } from '../data/courses';
 import { trades } from '../data/trades';
 import { courseIcon, tradeIcon } from '../data/icons';
 import { upcoming } from '../data/schedules';
 // 日程が1件でもある講習だけ「日程を見る」ボタンを出す（日程ページの絞り込みに無い講習は出さない）
 const rows = upcoming();
-const data = Object.fromEntries(courses.map((c) => [c.slug, { name: c.name, type: c.type, hours: c.hours ?? '', online: c.online, n: rows.filter((r) => r.course === c.slug).length }]));
+const data = Object.fromEntries(courses.map((c) => [c.slug, { name: c.name, type: c.type, hours: c.hours ?? '', total: hoursOf(c).total, days: parseInt(c.days ?? '0', 10), online: c.online, n: rows.filter((r) => r.course === c.slug).length }]));
 const tasks = [
   { id: 'harness', label: '高さ2m以上の場所で、フルハーネスを使って作業する', yes: ['full-harness'] },
   { id: 'ashiba', label: '足場の組立て・解体・変更をする', yes: ['ashiba'] },
@@ -108,6 +108,12 @@ const ld = [{
             : '<p><strong>特別教育（労働者と同じ場所でなければ法律上の義務はありませんが、受講が強く勧められ、元請から求められることが多いです）</strong></p>';
           h += '<ul>' + sp.map((s) => `<li><a href="/kyouiku/${s}/">${data[s].name}</a><br><span class="note">${data[s].hours}</span>${data[s].n ? `<br><a class="btn" style="margin-top:4px;padding:4px 12px;font-size:14px" href="/nittei/?c=${s}">この講習の日程を見る（${data[s].n}件）</a>` : ''}</li>`).join('') + '</ul>';
         }
+        // 特別教育の合計時間と日数（省略なし・会場で受けたときの目安）。何日休むかを先に見せる
+        if (sp.length) {
+          const sum = (k) => sp.reduce((a, s) => a + data[s][k], 0);
+          h += `<div class="sd-sum"><span>特別教育 ${sp.length}つで</span><b>約${sum('days')}日</b><span>合計${sum('total')}時間</span><small>会場で全部の科目を受けたときの目安。昔の修了証などで短くなることもあります。<a href="/kiji/tokubetsu-kyouiku-jikan-ichiran/">時間の一覧を見る</a></small></div>`;
+          if (uniq.includes('ashiba') && uniq.includes('full-harness')) h += '<p>足場とフルハーネスは、<strong>足場を先に</strong>受けるとフルハーネスの学科を1時間省略できます。<a href="/kiji/dokuritsu-mae-mijukou/">受ける順番と日程を見る</a></p>';
+        }
         if (sk.length) {
           h += '<p><strong>技能講習（一人親方本人にも以前から必要です）</strong></p>';
           h += '<ul>' + sk.map((s) => `<li><a href="/kyouiku/${s}/">${data[s].name}</a>${data[s].n ? `<br><a class="btn" style="margin-top:4px;padding:4px 12px;font-size:14px" href="/nittei/?c=${s}">この講習の日程を見る（${data[s].n}件）</a>` : ''}</li>`).join('') + '</ul>';
@@ -148,4 +154,9 @@ const ld = [{
   .sd-task:has(> .sd-tile input:checked) .sd-choice { display:flex; }
   .sd-past { margin-top:20px; }
   .sd-go { width:100%; font-size:20px; padding:16px; }
+  /* 結果は JS で差し込むので :global */
+  :global(.sd-sum) { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; background:var(--black); color:#fff; border-left:8px solid var(--gold); padding:12px 14px; margin:14px 0; font-weight:700; }
+  :global(.sd-sum b) { font-size:30px; line-height:1.3; font-weight:900; color:var(--gold); }
+  :global(.sd-sum small) { flex-basis:100%; font-size:14px; font-weight:400; }
+  :global(.sd-sum a) { color:var(--gold-l); }
 </style>

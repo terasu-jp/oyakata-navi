@@ -296,7 +296,7 @@
   courses: [ashiba, full-harness]
   priority: 2
   due: 2027-01-14
-  status: todo
+  status: done
   memo: 足場の特別教育は2015年7月、フルハーネスは2019年2月から。それ以前に独立した人は職人時代の修了証がない（適用日は一次情報で要確認）
 - slug: kyouiku-hiyou-dare-ga-harau
   keyword: 一人親方 特別教育 費用 誰が払う 元請
@@ -447,3 +447,11 @@
   due: 2027-02-22
   status: todo
   memo: 人を雇う会社向けの助成金を一人親方が使えるかの疑問に答える。厚労省の助成金の公式案内で対象を確認して書く。tokubetsu-kyouiku-muryou（無料・安い講習）と検索意図が近いので、書く前にまとめるか判断
+- slug: keiken-shoumei-shouryaku
+  keyword: 特別教育 経験 省略 証明 一人親方
+  cluster: kyouiku
+  courses: [full-harness, ashiba]
+  priority: 3
+  due: 2027-01-28
+  status: todo
+  memo: 2026-12-30 リサーチで追加。質疑応答集（mhlw 000540770.pdf 質問5-4）では経験は雇っている（いた）事業者が証明するのが一般的で、様式はないとされる。独立後の経験を誰がどう証明するかを、講習機関の経験証明書の様式を数件集めて表にする。通達の新しい解釈になるなら review
