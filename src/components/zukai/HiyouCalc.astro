@@ -1,13 +1,13 @@
 ---
 // 受講にかかったお金を期間で割り、見積（安全衛生経費）に入れる目安を出す計算機。入力はこの端末の中だけで計算し、送信しない。
-// fee / feeNote で、記事の講習に合わせた受講料の初期値と、その出どころを渡せる。
-interface Props { fee?: number; feeNote?: string }
-const { fee = 10000, feeNote } = Astro.props;
+// fee / feeNote で、記事の講習に合わせた受講料の初期値と、その出どころを渡せる。days は講習で休む日数の初期値。
+interface Props { fee?: number; feeNote?: string; days?: number }
+const { fee = 10000, feeNote, days = 1 } = Astro.props;
 const fields = [
   { k: 'fee', label: '受講料', unit: '円', value: fee, step: 100, min: 0 },
   { k: 'text', label: 'テキスト代（別払いのとき）', unit: '円', value: 0, step: 100, min: 0 },
   { k: 'day', label: '休む1日分の稼ぎ', unit: '円', value: 20000, step: 1000, min: 0 },
-  { k: 'days', label: '講習で休む日数', unit: '日', value: 1, step: 1, min: 0 },
+  { k: 'days', label: '講習で休む日数', unit: '日', value: days, step: 1, min: 0 },
   { k: 'years', label: '何年で割るか', unit: '年', value: 5, step: 1, min: 1 },
   { k: 'months', label: '今回の仕事の期間', unit: 'か月', value: 3, step: 1, min: 1 },
 ];

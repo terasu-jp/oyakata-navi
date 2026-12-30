@@ -17,6 +17,8 @@ export interface Course {
   boundary?: string; // 上位資格との境目
   // 費用の目安（講習機関の公表例。出典のある記事か案内へのリンクを必ず付ける。根拠のない金額は書かない）
   fee?: { text: string; href: string; linkLabel: string };
+  // 建災防の日程が少ない講習で案内する、ほかの受講先（公式案内で確認したものだけ。日付は書かず、最新は先方のページで見てもらう）
+  others?: { name: string; text: string; href: string }[];
   upgradeSlug?: string; // 上位の技能講習
   online: '学科のみ可の場合あり' | '可の場合あり' | '不可'; // 特別教育の実技は対面のみ（基安計発0902第1号）
   trades: string[]; // 関係が深い業種slug
@@ -71,12 +73,20 @@ export const courses: Course[] = [
     basis: '労働安全衛生規則 第36条第4号',
     hours: '学科7時間＋実技7時間（開閉器の操作のみは実技1時間）',
     days: '2日',
+    fee: { text: '2日コース 約1.9万〜3.1万円（会員でない人の公表例。開閉器の操作だけの1日コースは約1.1万〜1.3万円の例）', href: '/kiji/teiatsu-denki-hiyou/', linkLabel: '8つの講習機関の受講料と空きの状況' },
+    others: [
+      { name: '安全衛生マネジメント協会', text: '埼玉・千葉・東京・神奈川・愛知・大阪・福岡', href: 'https://www.aemk.or.jp/kyoiku/shubetsu_teiatsujitugi.html' },
+      { name: '日本産業技能教習協会', text: '東京・埼玉', href: 'https://kyousyu.org/kousyu/teiatsu/' },
+      { name: 'ダイキン工業 研修部', text: '大阪・つくば・名古屋・福岡・東北・札幌・さいたまの研修所', href: 'https://www.daikin-training.com/shikaku/144.html' },
+      { name: '神戸東労働基準協会', text: '兵庫', href: 'https://kobehigashi.com/news/index.php?id=6516352546648&mode=detail' },
+    ],
     who: '600V以下の充電電路の敷設・修理や、充電部分が露出した開閉器の操作をする人',
     examples: ['分電盤まわりの作業', '仮設電源の接続', '照明・コンセントの改修'],
     online: '学科のみ可の場合あり',
     trades: ['denki', 'setsubi', 'naisou'],
     faq: [
       { q: '電気工事士の資格があれば不要ですか？', a: '電気工事士は電気工事士法の資格で、安衛法の特別教育とは別物です。ただし知識が重なるため、科目の一部が省略されることがあります。受講先に確認してください。' },
+      { q: '1日で終わるコースと2日のコースは何が違いますか？', a: '実技の時間です。開閉器の操作だけをする人は実技1時間、電路の敷設や修理もする人は実技7時間です。配線工事をする人は2日コースを選んでください。' },
     ],
   },
   {
