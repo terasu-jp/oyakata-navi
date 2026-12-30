@@ -82,6 +82,11 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: 
     <p><a href={`/nittei/?c=${c.slug}`}>{c.short}の日程をすべて見る（{sched.length}件）</a></p>
     <p class="note">出典: 建災防「講習日程一覧」（{SCHEDULE_FETCHED}取得）</p>
   </> : <p class="card">いま公開されている建災防の日程はありません。<a href="/area/">都道府県のページ</a>から講習機関に直接問い合わせてください。</p>}
+  {c.others && <section class="card">
+    <h3 style="margin:0 0 4px">建災防のほかに、実技まで受けられる例</h3>
+    <ul>{c.others.map((o) => <li><a href={o.href} rel="noopener">{o.name}</a><br />{o.text}</li>)}</ul>
+    <p class="note" style="margin:0">日程・空き・料金は、それぞれのページで確認してください。広告ではありません。</p>
+  </section>}
   <Cta href="/area/" icon="地" label="都道府県から受講先を探す" sub="近くの講習機関の連絡先" />
 
   {c.trades.length > 0 && <>
