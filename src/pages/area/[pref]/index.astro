@@ -7,6 +7,7 @@ import { upcoming, dateLabel, SCHEDULE_FETCHED } from '../../../data/schedules';
 import { courseIcon } from '../../../data/icons';
 import { comboPaths } from '../../../data/combos';
 import { neighbors } from '../../../data/neighbors';
+import { moushikomi, MOUSHIKOMI_CHECKED } from '../../../data/moushikomi';
 export function getStaticPaths() { return prefectures.map((p) => ({ params: { pref: p.slug } })); }
 const p = prefBySlug[Astro.params.pref!];
 const list = providersByPref(p.slug);
@@ -33,6 +34,7 @@ const zeroNear = ['full-harness', 'ashiba']
       .sort((a, b) => b.count - a.count),
   }));
 const branch = list.find((x) => x.source === 'kensaibou');
+const mk = moushikomi[p.slug];
 const used = [...new Set(list.map((x) => x.source))];
 ---
 <Base title={`${p.name}の特別教育・技能講習 日程と受講先【一人親方向け】`} description={`${p.name}で一人親方が特別教育・技能講習を受けられる講習機関${list.length}件${sched.length ? `と、近日の日程${sched.length}件` : ''}を掲載。2027年4月の義務化に向けて受講先を探せます。`} crumbs={[{ name: '受講先を探す', href: '/area/' }, { name: p.name, href: `/area/${p.slug}/` }]}>
@@ -64,6 +66,17 @@ const used = [...new Set(list.map((x) => x.source))];
   <h2 id="nittei">近日の日程</h2>
   {sched.length ? <ScheduleTable rows={sched} showPref={false} /> : <p class="card">いま公開されている日程はありません。下の講習機関に直接問い合わせてください。</p>}
   {sched.length > 0 && <p class="note">出典: 建災防「講習日程一覧」（{SCHEDULE_FETCHED}取得）</p>}
+  <h2>建災防 {p.name}支部の申し込み方</h2>
+  {mk ? <>
+    <table>
+      <tr><th>最初の一手</th><td>{mk.first}</td></tr>
+      <tr><th>受付開始</th><td>{mk.open ?? '申込の案内に記載なし。支部に確認'}</td></tr>
+      <tr><th>締切</th><td>{mk.limit}</td></tr>
+      <tr><th>キャンセル</th><td>{mk.cancel}</td></tr>
+    </table>
+    <p class="note">出典: <a href={mk.url} rel="nofollow noopener">建災防 {p.name}支部の公式案内</a>（{MOUSHIKOMI_CHECKED}確認）。講習や分会によって違うことがあります。</p>
+  </> : <p class="card">予約の取り方は支部ごとに違います。{branch?.tel && <>空きと申込方法は、支部（<a href={`tel:${branch.tel}`}>{branch.tel}</a>）に電話で確認しよう。</>}</p>}
+  <p><a href="/kiji/kensaibou-moushikomi/">一人親方の申し込み方と、電話で聞くこと</a></p>
   {kinds.map((k) => <>
     <h2>{k}</h2>
     <div class="scroll"><table><thead><tr><th>機関名</th><th>所在地・連絡先</th></tr></thead><tbody>
