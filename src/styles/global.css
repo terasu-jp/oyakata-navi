@@ -40,6 +40,7 @@ details { background:#fff; border:2px solid var(--black); padding:10px 14px; mar
 summary { font-weight:800; cursor:pointer; }
 .kiji-list li { margin:6px 0; }
 .ad { background:#eee; padding:4px 8px; display:inline-block; }
+.pr-link { display:flex; align-items:center; gap:8px; background:#fff; border:2px solid var(--black); padding:12px 14px; margin:10px 0; font-weight:800; font-size:17px; }
 
 /* ---- 図解パーツ ---- */
 figure { margin:20px 0; }
