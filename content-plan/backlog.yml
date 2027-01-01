@@ -82,8 +82,8 @@
   courses: [teiatsu]
   priority: 2
   due: 2027-01-17
-  status: todo
-  memo: 2026-12-31 リサーチ。八王子支部・江南労基協会は電気工事士も受講が必要と案内、中小建設業特別教育協会のFAQ（faq05.html）は資格による免除の規定はないと案内。講習ページのFAQは「一部省略されることがある」としているので、安衛則37条と通達で確かめ、食い違うなら直す。制度の説明なので review
+  status: review
+  memo: 2027-01-02 作成。村山さん確認待ちの別PR。電気工事士の資格で省略できるという決まりは、厚労省の通達・資料と講習機関の案内で見た範囲では見つからない。講習ページのFAQと電気工事の業種ページの言い方も同じPRで直す
 - slug: sekimen-tokubetsu-hiyou
   keyword: 石綿特別教育 費用 オンライン
   cluster: kyouiku
@@ -464,3 +464,12 @@
   due: 2027-01-30
   status: todo
   memo: 2027-01-01 リサーチで追加。大阪・富山の支部は本人による証明は不可と案内、福岡は一人親方に別紙の作業経験証明書を求める。技能講習・作業主任者で要る場面と、特別教育で要るかどうかを講習ごとに確認して書く。kensaibou-moushikomi と重なるので、証明の書き方と頼み方に絞る
+- slug: teiden-sagyou-teiatsu
+  keyword: 停電作業 低圧電気 特別教育 いらない
+  cluster: kyouiku
+  courses: [teiatsu]
+  trades: [denki, setsubi, naisou]
+  priority: 3
+  due: 2027-02-12
+  status: todo
+  memo: 2027-01-02 リサーチで追加。特別教育の対象は「充電電路」の敷設・修理。ブレーカーを落とした作業、検電だけ、蛍光灯の交換などがどちらに入るかを場面別の○×図で。安全衛生マネジメント協会のFAQ（faq04.html）は停電の電路や検電だけは対象外と案内。安衛則と通達で確かめてから書く。線引きの説明なので review

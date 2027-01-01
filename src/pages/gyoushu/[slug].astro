@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { trades, tradeBySlug } from '../../data/trades';
 import { courses } from '../../data/courses';
+import { upcoming } from '../../data/schedules';
 import RelatedArticles from '../../components/RelatedArticles.astro';
 import Ketsuron from '../../components/zukai/Ketsuron.astro';
 import { relatedArticles } from '../../data/articles';
@@ -10,6 +11,10 @@ const t = tradeBySlug[Astro.params.slug!];
 const rel = courses.filter((c) => c.trades.includes(t.slug));
 const sp = rel.filter((c) => c.type === '特別教育');
 const sk = rel.filter((c) => c.type === '技能講習');
+const up = upcoming();
+// 講習ごとの日数・日程件数（日程は建災防の掲載分。0件なら都道府県のページへ案内する）
+const rows = sp.map((c) => ({ c, n: up.filter((s) => s.course === c.slug).length }));
+const fees = sp.filter((c) => c.fee);
 const related = await relatedArticles({ trades: [t.slug], cluster: 'gyoushu', limit: 6 });
 // 冒頭の「要点はコレだけ」カード（読まない人もここだけ見れば分かるように）
 const points = [
@@ -24,9 +29,14 @@ const points = [
   <p>{t.lead}</p>
   <Ketsuron items={points} />
   <h2>作業ごとに必要な特別教育</h2>
-  <table><tr><th>こんな作業をするなら</th><th>必要な講習</th><th>標準時間</th></tr>
-    {sp.map((c) => <tr><td>{c.examples.join('、')}</td><td><a href={`/kyouiku/${c.slug}/`}>{c.short}</a></td><td>{c.hours}</td></tr>)}
+  <table><tr><th>こんな作業をするなら</th><th>必要な講習</th><th>日数・日程</th></tr>
+    {rows.map(({ c, n }) => <tr><td>{c.examples.join('、')}</td><td><a href={`/kyouiku/${c.slug}/`}>{c.short}</a></td><td><b>{c.days}</b><br />{n ? <a href={`/nittei/?c=${c.slug}`}>日程{n}件</a> : <a href="/area/">受講先を探す</a>}</td></tr>)}
   </table>
+  <p class="note">日数は、会場で実技まで受けたときの目安（講習機関の公表例）。日程の件数は建災防の掲載分で、ほかの講習機関でも受けられます。時間の内訳は<a href="/kiji/tokubetsu-kyouiku-jikan-ichiran/">時間と日数の一覧</a>へ。</p>
+  {fees.length > 0 && <section class="card">
+    <h3 style="margin:0 0 4px">受講料の目安</h3>
+    <ul>{fees.map((c) => <li><b>{c.short}</b><br />{c.fee!.text}<br /><a href={c.fee!.href}>{c.fee!.linkLabel}</a></li>)}</ul>
+  </section>}
   {sk.length > 0 && <>
     <h2>規模が大きい機械を使うなら技能講習</h2>
     <ul>{sk.map((c) => <li><a href={`/kyouiku/${c.slug}/`}>{c.short}</a>: {c.who}</li>)}</ul>
