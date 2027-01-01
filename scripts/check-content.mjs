@@ -72,8 +72,11 @@ for (const f of files) {
 
   if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(body)) err(f, '絵文字は使わない（幼稚に見える）。アイコンは漢字一文字で');
   for (const b of BANNED) if (body.includes(b)) err(f, `使わない表現・仮置きが残っています:「${b}」`);
-  if (/https?:\/\/(?!oyakata\.terasu\.jpn\.com)[^\s)]+/.test(body) && fm.ad !== true && /a8\.net|moshimo|amzn|amazon\.co\.jp|valuecommerce|afl\./.test(body))
+  if (/https?:\/\/(?!oyakata\.terasu\.jpn\.com)[^\s)]+/.test(body) && fm.ad !== true && /a8\.net|afi-b|accesstrade|moshimo|amzn|amazon\.co\.jp|valuecommerce|afl\./.test(body))
     err(f, '広告リンクがあるのに ad: true がありません');
+  for (const [tag] of body.matchAll(/<a\b[^>]*(?:a8\.net|afi-b|accesstrade|moshimo|amzn|amazon\.co\.jp|valuecommerce|afl\.)[^>]*>/g))
+    if (!/rel=["'][^"']*sponsored/.test(tag)) err(f, '広告リンクに rel="sponsored" がありません');
+  if (/\]\(https?:[^)]*(?:a8\.net|afi-b|accesstrade|moshimo|amzn|amazon\.co\.jp|valuecommerce|afl\.)/.test(body)) err(f, '広告リンクは Markdown ではなく <a rel="sponsored"> で書く');
 
   const pub = new Date(fm.published).toISOString().slice(0, 10);
   const upd = new Date(fm.updated).toISOString().slice(0, 10);

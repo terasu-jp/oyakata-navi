@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { CONTACT_MAIL } from '../site';
 ---
 <Base title="講習機関の方へ 講習日程の掲載のご案内" crumbs={[{ name: '講習機関の方へ', href: '/keisai/' }]}>
   <h1>講習機関の方へ</h1>
@@ -7,5 +8,6 @@ import Base from '../layouts/Base.astro';
   <h2>掲載できる内容</h2>
   <ul><li>講習名・日程・会場・料金</li><li>学科のオンライン受講の可否</li><li>申込ページへのリンク</li></ul>
   <h2>お申込み</h2>
-  <p>（掲載依頼フォームのリンクを設置）</p>
+  <p>下のメールアドレスに、講習名・日程・会場・料金・申込ページのURLをお送りください。内容を確認してから掲載します。</p>
+  <p><a href={`mailto:${CONTACT_MAIL}?subject=${encodeURIComponent('講習日程の掲載について')}`}>{CONTACT_MAIL}</a></p>
 </Base>
