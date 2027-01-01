@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, SITE_DESC, GA4_ID } from '../site';
+import { SITE_NAME, SITE_DESC, GA4_ID, OPERATOR } from '../site';
 import '../styles/global.css';
 interface Crumb { name: string; href: string }
 interface Props {
@@ -89,6 +89,7 @@ const lds = [...jsonld, ...(breadcrumbLd ? [breadcrumbLd] : [])];
       <div class="in">
         <p>このサイトは法令・行政資料をもとにした目安です。実際に必要な教育は、元請の安全担当者または所轄の労働基準監督署で確認してください。</p>
         <p><a href="/about/">運営者・免責事項</a>　<a href="/keisai/">講習機関の方へ（掲載のご案内）</a></p>
+        <p>運営：{OPERATOR}</p>
         <p>© {SITE_NAME}</p>
       </div>
     </footer>

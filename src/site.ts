@@ -1,5 +1,7 @@
 export const SITE_NAME = '一人親方の安全教育ナビ';
 export const SITE_DESC = '2027年4月から一人親方にも特別教育が義務化。3つの質問で、あなたに必要な特別教育・技能講習と、近くの受講先が分かります。';
+export const OPERATOR = '株式会社TERASU';
+export const CONTACT_MAIL = 'info@terasu.jpn.com';
 export const ENFORCE_DATE = '2027-04-01';
 export const GA4_ID = 'G-6CN661CSEJ';
 export const UPDATED = '2026-12-14';

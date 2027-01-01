@@ -45,7 +45,7 @@ if (d.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage'
   <article class="kiji">
     <h1>{d.title}</h1>
     <p class="note">{cl.name}｜公開 {fmtDate(d.published)}{d.updated.getTime() !== d.published.getTime() && `｜更新 ${fmtDate(d.updated)}`}</p>
-    {d.ad && <p class="note ad">この記事には広告（アフィリエイトリンク）を含みます。</p>}
+    {d.ad && <p class="note ad">PR　この記事には広告（アフィリエイトリンク）を含みます。</p>}
     <span class="readtime">約{mins}分で読める</span>
     <Ketsuron items={d.summary} />
     {h2s.length >= 3 && <ul class="toc">{h2s.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>}

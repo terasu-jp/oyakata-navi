@@ -38,6 +38,16 @@ jobs:
           SITE_URL: https://oyakata.terasu.jpn.com
       - name: 品質チェック（NG ならマージしない）
         run: npm run check
+      - name: 広告入りの記事は自動公開しない（公開前に村山さんが確認する決まり）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100" --jq '.[] | select(.status != "removed") | .filename')
+          printf '%s\n' "$files" | while IFS= read -r f; do
+            case "$f" in src/content/kiji/*.mdx)
+              if grep -qE '^ad:[[:space:]]*true' "$f"; then echo "::error::広告入りの記事です。村山さんの確認後にマージします: $f"; exit 1; fi ;;
+            esac
+          done
       - name: main にマージ
         env:
           GH_TOKEN: ${{ github.token }}
